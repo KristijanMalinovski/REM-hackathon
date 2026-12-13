@@ -142,7 +142,8 @@ body:has(.b3d-unit.on){overflow:hidden}
 .b3d.inside .b3d-intro,.b3d.inside .b3d-note,.b3d.inside .b3d-stage::after,.b3d.inside .b3d-poster{display:none}
 .b3d-interior{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .b3d-interior button{pointer-events:auto}
-.b3d-i-top{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px}
+.b3d-i-top{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  max-width:960px;margin-inline:auto;padding:20px clamp(24px,5vw,48px);gap:16px;align-items:center;text-align:center}
 .b3d-i-top .b3d-btn{padding:9px 14px;font-size:13px}
 .b3d-i-top>b{font:500 20px 'Cormorant Garamond',Georgia,serif;color:var(--ink);text-shadow:0 1px 4px #000,0 0 10px #000}
 .b3d-i-labels button{position:absolute;left:0;top:0;width:auto;margin:0;padding:5px 10px;border:1px solid var(--gold);border-radius:20px;background:rgba(12,24,40,.85);color:var(--ink);font:500 12px Inter,sans-serif;white-space:nowrap;cursor:pointer}
@@ -157,6 +158,9 @@ body:has(.b3d-unit.on){overflow:hidden}
 .b3d-card-nav.prev{left:8px}.b3d-card-nav.next{right:8px}
 .b3d-i-note{position:absolute;left:14px;right:14px;bottom:10px;margin:0;font-size:11px;color:var(--ink);text-align:center;text-shadow:0 1px 4px #000,0 0 8px #000}
 @media (max-width:699px){
+  .b3d-i-top{grid-template-columns:1fr 1fr;max-width:460px;padding:16px 24px;gap:10px;align-items:stretch}
+  .b3d-i-top>b{grid-column:1/-1;grid-row:2;font-size:17px}
+  .b3d-i-top .b3d-btn{padding:9px 6px;text-wrap:balance}
   .b3d-card{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;transform:none}
   .b3d-i-labels button{font-size:10px;padding:3px 7px}
 }

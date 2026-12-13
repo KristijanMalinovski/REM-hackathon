@@ -1,0 +1,86 @@
+/* Public pages share the portal palette, but have their own page frame. */
+.site {background:var(--panel);overflow-x:clip}
+.site footer {background:var(--bg)}
+.site .ft-in {display:grid;gap:6px}
+.site .ft-in .brand {margin-bottom:12px}
+.site .hd-in {gap:18px}
+.site .hd-nav {gap:clamp(12px,1.45vw,22px)}
+.site .btn.gold {justify-content:space-between;gap:24px;font-weight:600}
+.site main > h1 {max-width:22ch;margin-top:clamp(36px,6vw,84px);text-wrap:balance}
+.site main > p {max-width:72ch}
+.site main > .card {background:var(--tile);padding:clamp(20px,3vw,36px)}
+.site main > .card :is(h2,h3):first-child {margin-top:0}
+.site .b3d {margin-bottom:0;scroll-margin-top:85px}
+.site .b3d-intro {text-wrap:pretty}
+.site .b3d-intro h2 {text-wrap:balance}
+.site .b3d-eyebrow::before,.kicker::before {content:"";display:inline-block;vertical-align:middle;width:32px;height:1px;background:currentColor;margin-right:12px}
+.kicker {display:block;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.13em;text-transform:uppercase}
+.home-sections {margin-bottom:-96px}
+.band {padding:clamp(42px,5vw,76px) 0;background:var(--panel);box-shadow:0 0 0 100vmax var(--panel);clip-path:inset(0 -100vmax)}
+.band:nth-child(odd) {background:var(--tile);box-shadow:0 0 0 100vmax var(--tile)}
+.split {display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,7vw,110px);align-items:center}
+.split > * {min-width:0}
+.band :is(h1,h2),.contact h1 {margin:12px 0 24px;max-width:20ch;font-size:clamp(36px,4vw,54px);text-wrap:balance}
+.rows > a,.rows details a,.rows summary {padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;font-weight:500}
+.rows a {border-bottom:1px solid #ffffff26;overflow-wrap:anywhere}
+.rows a::after {content:"↗";color:var(--gold);font-size:18px}
+.rows a[href^="#"]::after {content:none}
+.rows details {padding:0;border-color:#ffffff26}
+.rows summary::after {content:"+";color:var(--gold);font-size:20px}
+.rows details[open] summary::after {content:"−"}
+.rows details a {padding:10px 14px;background:var(--panel);font-size:14px}
+.rows a:hover,.rows summary:hover,.section-heading a {color:var(--gold)}
+.band ol {padding:0;list-style:none;counter-reset:step;margin:0}
+.band li {counter-increment:step;border-bottom:1px solid #ffffff26;padding:14px 0;margin:0;color:#becbdb;font-size:13px}
+.band li::before {content:counter(step,decimal-leading-zero);color:var(--gold);margin-right:16px}
+.band li b {font-size:15px}
+.section-heading {display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.section-heading h2 {margin:0}
+.site .grid.wide {grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
+.site a.listing {padding:0 20px 20px;overflow:hidden;background:var(--bg)}
+.site a.listing img {width:calc(100% + 40px);margin:0 -20px;aspect-ratio:1.55}
+.listing .kicker {margin:22px 0 10px;font-size:10px}
+.listing .kicker::before {display:none}
+.listing > b {display:block;font:500 27px/1.12 'Cormorant Garamond',Georgia,serif}
+.listing:hover > b {color:var(--gold)}
+.specs {display:flex;gap:14px;color:#becbdb;font-size:13px;margin-top:14px}
+.listing p {border-top:1px solid var(--line);padding-top:14px;margin-bottom:0}
+.filters,.inquiry {display:grid;gap:14px;background:var(--tile);padding:clamp(16px,2vw,28px);border:1px solid var(--line)}
+.filters {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));align-items:center;margin:28px 0}
+.filters > *, .inquiry :is(input,select,fieldset,label) {min-width:0}
+.contact {align-items:start;padding-top:clamp(34px,6vw,88px)}
+.inquiry {margin:0}
+.inquiry label {margin:0;color:var(--text)}
+.inquiry fieldset {margin:0;padding:14px}
+.inquiry fieldset:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inquiry textarea {display:block;min-height:100px}
+.site .inquiry input[type=checkbox] {width:auto}
+.site main nav[role=navigation] svg {width:18px;height:18px;vertical-align:middle}
+.site main nav[role=navigation] a {display:inline-block;padding:8px}
+.site main nav[role=navigation] > div:first-child {display:none}
+@media(max-width:1050px){
+  .site .hd-in {flex-wrap:wrap;gap:10px;min-height:64px;padding:10px 16px 0}
+  .site .hd .btn {margin-left:auto;padding:10px;gap:6px;font-size:12px}
+  .site .hd-nav {order:9;flex-basis:calc(100% + 32px);margin:0 -16px;padding:2px 16px 10px;gap:20px;overflow-x:auto;scrollbar-width:none}
+  .site .b3d {scroll-margin-top:106px}
+}
+@media(max-width:760px){
+  .split {grid-template-columns:1fr;gap:24px}
+  .site .langs a {padding:8px 6px}
+  .site .brand img {width:68px;height:auto}
+  .site .grid:not(.wide) {grid-template-columns:1fr}
+  .site .b3d-intro {bottom:86px}
+  .site .b3d-intro h2 {font-size:clamp(32px,8.6vw,44px)}
+}
+@media(max-width:600px){
+  .site .hd-nav {flex-wrap:wrap;gap:0 16px;justify-content:center}
+  .site .hd-nav a {font-size:10px;padding:5px 0}
+  .site .b3d {scroll-margin-top:126px}
+  .site .b3d-stage {height:calc(100svh - 124px)}
+}
+@media(max-width:500px){
+  .inquiry fieldset:not([hidden]) {grid-template-columns:1fr}
+  .site .b3d-stage {min-height:610px}
+  .site .b3d-note {font-size:10px;line-height:1.35;bottom:10px}
+  .site .b3d-lede {font-size:13px}
+}

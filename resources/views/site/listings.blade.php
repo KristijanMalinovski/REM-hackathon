@@ -4,7 +4,7 @@
 <h1>{{ $page->t('title') }}</h1>
 @if ($page->t('body'))<p>{{ $page->t('body') }}</p>@endif
 @if ($listingType === 'sale')<p><a href="{{ lurl('buy/guide') }}">{{ __('How buying with REM works') }}</a></p>@endif
-<form method="get">
+<form method="get" class="filters">
   @if ($types->count() > 1)
   <select name="type"><option value="">{{ __('Type') }}: {{ __('Any') }}</option>
     @foreach ($types as $t)<option value="{{ $t }}" @selected(request('type') === $t)>{{ __('type.'.$t) }}</option>@endforeach</select>
@@ -30,18 +30,20 @@
     @foreach (['newest', 'price_asc', 'price_desc'] as $s)<option value="{{ $s }}" @selected(request('sort') === $s)>{{ __('sort.'.$s) }}</option>@endforeach</select>
   @endif
   <button>{{ __('Filter') }}</button>
+  @if (request()->except('page'))<a href="{{ url()->current() }}">{{ __('Clear filters') }}</a>@endif
 </form>
 <p>{{ $properties->total() }} {{ __('properties') }}</p>
+@if ($properties->isNotEmpty())
 <div class="grid wide">
-@forelse ($properties as $p) @include('site._card')
-@empty
+@foreach ($properties as $p) @include('site._card') @endforeach
+</div>
+@else
   <p>{{ __('No properties match.') }}</p>
   {{-- Empty /buy must still convert: ask what they are looking for. --}}
   @if ($listingType !== 'short_term')
   <h2>{{ __('Tell us what you are looking for') }}</h2>
   @include('site._inquiry', ['interest' => $listingType === 'sale' ? 'buy' : 'rent'])
   @endif
-@endforelse
-</div>
+@endif
 {{ $properties->links() }}
 @endsection
