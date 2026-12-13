@@ -25,9 +25,9 @@ class InvestmentController extends Controller
         $data = $r->validate([
             'action' => 'required|in:draft,submit',
             'percent' => 'array',
-            'percent.*' => 'required|integer|between:0,100|multiple_of:5',
+            'percent.*' => 'required|integer|between:0,100',
             'project' => 'array',
-            'project.*' => 'required|integer|between:0,100|multiple_of:5',
+            'project.*' => 'required|integer|between:0,100',
         ]);
         $rows = array_filter(array_map('intval', $data['percent'] ?? []));
         $split = array_filter(array_map('intval', $data['project'] ?? []));

@@ -41,6 +41,62 @@ class AllocationTest extends TestCase
         return array_replace(['action' => 'submit', 'percent' => [1 => 60, 2 => 40], 'project' => [$this->project(1) => 60, $this->project(2) => 40]], $override);
     }
 
+    public function test_dashboard_prioritises_the_investors_projects_and_shows_their_split(): void
+    {
+        $this->actingAs($this->investor())->withSession(['locale' => 'en']);
+        $this->post('/portal/investments', $this->valid())->assertSessionHasNoErrors();
+        $this->get('/portal')->assertOk()->assertSee('22.5%')->assertSee('30.000 €')
+            ->assertSee('Allocated 40% · 20.000 €')->assertSee('Pending REM confirmation')
+            ->assertSeeInOrder(['Grand River Apartments', 'Diamond Residence 18', 'Balkan Growth Portfolio']);
+
+    }
+
+    public function test_dashboard_without_an_agreement_keeps_other_plans_private(): void
+    {
+        $this->actingAs(User::where('email', 'investor@demo.test')->sole())->withSession(['locale' => 'en'])
+            ->get('/portal')->assertOk()->assertSee('Your agreement is not set up yet')
+            ->assertDontSee('50.000 €')->assertSee('Historical returns by category');
+    }
+
+    public function test_analytics_separates_plan_contributions_from_project_totals(): void
+    {
+        $this->actingAs($this->investor())->withSession(['locale' => 'en']);
+        $this->post('/portal/investments', $this->valid())->assertSessionHasNoErrors();
+        $this->get('/portal/analytics')->assertOk()->assertSee('11.04 pp')->assertSee('11.44 pp')
+            ->assertSee('22.5%')->assertSee('425.000 €')->assertSee('531.000 €')
+            ->assertDontSee('Urban Living Development');
+        $this->get('/portal/analytics?scope=all')->assertOk()->assertSee('Urban Living Development')
+            ->assertDontSee('Central Flip 01')->assertSee('22.5%');
+    }
+
+    public function test_analytics_without_a_plan_shows_project_values_without_personal_returns(): void
+    {
+        $this->actingAs(User::where('email', 'investor@demo.test')->sole())->withSession(['locale' => 'en'])
+            ->get('/portal/analytics')->assertOk()->assertSee('Urban Living Development')
+            ->assertDontSee('In my plan')->assertDontSee('Weighted historical return');
+    }
+
+    public function test_project_directory_filters_illustrated_and_completed_projects(): void
+    {
+        $this->actingAs($this->investor())->withSession(['locale' => 'en']);
+        $this->get('/portal/projects?q=Sky')->assertOk()->assertSee('Sky City Suites')
+            ->assertSee('viewBox="0 0 400 180"', false)->assertSee('58%')->assertDontSee('Grand River Apartments');
+        $this->get('/portal/projects?status=completed')->assertOk()->assertSee('Central Flip 01')
+            ->assertSee('Actual return')->assertDontSee('Sky City Suites');
+    }
+
+    public function test_dashboard_shows_draft_balance_and_only_published_activity(): void
+    {
+        Project::first()->updates()->create(['title' => ['en' => 'Scheduled post'], 'published_at' => now()->addDay()]);
+        Project::first()->updates()->create(['title' => ['en' => 'Earlier post'], 'published_at' => now()->subDays(7)]);
+        $this->actingAs($this->investor())->withSession(['locale' => 'en']);
+        $this->post('/portal/investments', ['action' => 'draft', 'percent' => [1 => 60]])->assertSessionHasNoErrors();
+        $this->get('/portal')->assertOk()->assertSee('Remaining 40% · 20.000 €')
+            ->assertDontSee('Weighted historical return')->assertDontSee('Scheduled post')
+            ->assertSee('Renovation reached 72%')
+            ->assertViewHas('weeks', fn ($weeks) => $weeks->pluck('count')->all() === [0, 0, 1, 2]);
+    }
+
     public function test_a_draft_may_have_any_total_and_the_capital_cannot_be_changed(): void
     {
         $this->actingAs($this->investor())->post('/portal/investments', ['action' => 'draft', 'capital' => 999999, 'percent' => [1 => 80, 2 => 30]])
@@ -48,6 +104,20 @@ class AllocationTest extends TestCase
         $plan = $this->investor()->plan;
         $this->assertSame([50000, 'draft', 110], [$plan->capital, $plan->status, (int) $plan->allocations->sum('percent')]);
         $this->get('/portal/investments')->assertOk()->assertSee('50.000 €');
+    }
+
+    public function test_categories_and_projects_accept_one_percent_increments(): void
+    {
+        $this->actingAs($this->investor());
+        $this->get('/portal/investments')->assertOk()->assertSee('step="1"', false)->assertDontSee('step="5"', false);
+        $this->post('/portal/investments', $this->valid([
+            'percent' => [1 => 59, 2 => 41],
+            'project' => [$this->project(1) => 59, $this->project(2) => 41],
+        ]))->assertSessionHasNoErrors();
+
+        $allocations = $this->investor()->plan->allocations;
+        $this->assertSame([59, 41], $allocations->pluck('percent')->all());
+        $this->assertSame([59, 41], $allocations->flatMap->projects->pluck('percent')->all());
     }
 
     public function test_submitting_needs_100_percent_and_matching_open_projects(): void
@@ -59,7 +129,7 @@ class AllocationTest extends TestCase
             ['project' => [$this->project(1) => 60]],                                  // renovation project missing
             ['project' => [$this->project(1) => 60, $this->project(3) => 40]],         // project of an unselected category
             ['project' => [$closed => 60, $this->project(2) => 40]],                   // completed project
-            ['percent' => [1 => 58, 2 => 42]],                                         // not on the 5% grid
+            ['percent' => [1 => 58, 2 => 42]],                                         // project amounts differ from category totals
         ] as $bad) {
             $this->post('/portal/investments', array_replace($this->valid(), $bad))->assertSessionHasErrors();
         }

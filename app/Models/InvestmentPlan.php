@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\Audited;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 // One agreement per investor. REM sets the capital; the investor only decides the split. No money moves here.
 class InvestmentPlan extends Model
@@ -28,6 +29,32 @@ class InvestmentPlan extends Model
     {
         return ['capital' => 'integer', 'agreement_signed_at' => 'date', 'reviewed_at' => 'datetime',
             'submitted_at' => 'datetime', 'confirmed_at' => 'datetime', 'review_note_at' => 'datetime'];
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(function (self $plan): void {
+            $plan->load('allocations.projects');
+            $plan->budgets()->updateOrCreate(
+                ['month' => today()->startOfMonth()->toDateString()],
+                $plan->budgetAmounts(),
+            );
+        });
+    }
+
+    public function budgets(): HasMany
+    {
+        return $this->hasMany(PlanBudget::class);
+    }
+
+    /** Capture both splits, since draft project assignments can differ from category allocations. */
+    public function budgetAmounts(): array
+    {
+        return [
+            'capital' => $this->capital,
+            'categories' => $this->allocations->pluck('percent', 'category_id')->all(),
+            'projects' => $this->allocations->flatMap->projects->pluck('percent', 'project_id')->all(),
+        ];
     }
 
     public function allocations()

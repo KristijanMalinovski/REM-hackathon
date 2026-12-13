@@ -32,7 +32,6 @@
   <header class="inv-head">
     <div class="context">
       <p class="eyebrow crumb">{{ __('invest.crumb') }}</p><p class="eyebrow mobile-crumb">{{ __('invest.portal') }}</p>
-      <span class="tag">{{ __('invest.demo') }}</span>
     </div>
     <h1>{{ __('invest.title') }}</h1>
     <p>{{ __('invest.subtitle.'.$status) }}</p>
@@ -99,9 +98,9 @@
                   <p class="hist">{{ $pct($c->historical_return) }}  ·  {{ __('invest.historical') }}</p>
                   <div class="controls">
                     <output data-eur>{{ eur($plan->amount($row->percent)) }}</output>
-                    <span class="pct"><input type="number" name="percent[{{ $c->id }}]" class="num" min="0" max="100" step="5" value="{{ $row->percent }}" inputmode="numeric" aria-label="{{ __('invest.percent_of', ['name' => $c->t('name')]) }}">%</span>
+                    <span class="pct"><input type="number" name="percent[{{ $c->id }}]" class="num" min="0" max="100" step="1" value="{{ $row->percent }}" inputmode="numeric" aria-label="{{ __('invest.percent_of', ['name' => $c->t('name')]) }}">%</span>
                   </div>
-                  <input type="range" min="0" max="100" step="5" value="{{ $row->percent }}" style="--v:{{ $row->percent }}" aria-label="{{ __('invest.percent_of', ['name' => $c->t('name')]) }}">
+                  <input type="range" min="0" max="100" step="1" value="{{ $row->percent }}" style="--v:{{ $row->percent }}" aria-label="{{ __('invest.percent_of', ['name' => $c->t('name')]) }}">
                   <p class="limits"><span>0%</span><span>{{ __('invest.steps') }}</span><span>100%</span></p>
                   <div class="cat-body">
                     @if ($row->projects->isEmpty())
@@ -119,7 +118,7 @@
                           <progress max="100" value="{{ $p->progress }}" aria-label="{{ __('invest.project_progress') }}"></progress>
                           <div class="controls">
                             <output data-eur>{{ eur($plan->amount($item->percent)) }}</output>
-                            <span class="pct"><input type="number" name="project[{{ $p->id }}]" class="num" min="0" max="100" step="5" value="{{ $item->percent }}" inputmode="numeric" aria-label="{{ __('invest.percent_of', ['name' => $p->name]) }}">%</span>
+                            <span class="pct"><input type="number" name="project[{{ $p->id }}]" class="num" min="0" max="100" step="1" value="{{ $item->percent }}" inputmode="numeric" aria-label="{{ __('invest.percent_of', ['name' => $p->name]) }}">%</span>
                           </div>
                         </div>
                       @endforeach

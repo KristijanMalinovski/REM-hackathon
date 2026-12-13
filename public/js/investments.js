@@ -5,7 +5,7 @@ if (form) {
     const capital = +form.dataset.capital;
     const eur = (pct) => Math.round(capital * pct / 100).toLocaleString('de-DE') + ' €';
     const fill = (line, data) => line.replace(/:(percent|amount|assigned|total)/g, (_, key) => data[key]);
-    const clamp = (value) => Math.min(100, Math.max(0, Math.round((+value || 0) / 5) * 5));
+    const clamp = (value) => Math.min(100, Math.max(0, Math.round(+value || 0)));
     const cards = [...form.querySelectorAll('.cat')];
     const submit = form.querySelector('#submit');
     const dialog = form.querySelector('#confirm');
@@ -105,7 +105,7 @@ if (form) {
         }
         update();
     });
-    // Snap typed values to the 5% grid once the investor leaves the field.
+    // Round typed values to whole percentages once the investor leaves the field.
     form.addEventListener('change', (event) => {
         const el = event.target;
         if (!el.matches('.num')) return;
