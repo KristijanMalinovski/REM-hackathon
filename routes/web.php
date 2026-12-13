@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\InvestmentController as I;
 use App\Http\Controllers\InvitationController as V;
+use App\Http\Controllers\PasswordResetController as R;
 use App\Http\Controllers\PortalController as P;
 use App\Http\Controllers\PropertyController as L;
 use App\Http\Controllers\SiteController as S;
@@ -57,6 +58,11 @@ Route::middleware([SetLocale::class, TrackAttribution::class])->group(function (
         // Shown even to someone already signed in, so they can switch accounts; `bare` hides their portal sidebar.
         Route::view('/login', 'login', ['bare' => true])->name('login');
         Route::post('/login', [P::class, 'login'])->middleware('throttle:5,1');
+
+        Route::view('/forgot-password', 'portal.forgot-password', ['bare' => true]);
+        Route::post('/forgot-password', [R::class, 'send'])->middleware('throttle:5,1,forgot');
+        Route::get('/reset-password/{token}', fn (string $token) => view('portal.reset-password', ['token' => $token]))->name('password.reset');
+        Route::post('/reset-password', [R::class, 'update'])->middleware('throttle:5,1,reset');
 
         Route::get('/invitations/{token}', [V::class, 'show'])->middleware('throttle:20,1');
         Route::post('/invitations/{token}', [V::class, 'accept'])->middleware('throttle:10,1');

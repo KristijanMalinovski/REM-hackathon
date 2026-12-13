@@ -56,6 +56,17 @@ return [
         'used' => ['Invitation already used', 'This link has already been accepted. Sign in with the account you created, or contact REM if you need help.'],
         'sign_in' => 'Sign in',
     ],
+    'reset' => [
+        'forgot' => 'Forgot your password?',
+        'intro' => 'Enter your account email and we will send you a link to set a new password.',
+        'send' => 'Send the link',
+        'sent' => 'If an account exists for that address, a link is on its way. It is valid for 60 minutes.',
+        'title' => 'Set a new password',
+        'action' => 'Save password',
+        'again' => 'Request a new link',
+        'invalid' => 'This link is not valid or has expired.',
+        'done' => 'Your password has been changed. Sign in with the new one.',
+    ],
     'gate' => [
         'learn' => 'How investing works',
         'title' => 'Do you have an investor account?',

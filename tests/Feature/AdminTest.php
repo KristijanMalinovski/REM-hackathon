@@ -53,17 +53,21 @@ class AdminTest extends TestCase
         $this->assertFalse(User::where('email', 'new@example.test')->first()->is_admin);
     }
 
-    public function test_staff_cannot_change_an_existing_password(): void
+    public function test_staff_cannot_change_an_existing_password_or_email(): void
     {
         $this->actingAs(User::where('is_admin', true)->first());
         $user = User::where('is_admin', false)->first();
         $hash = $user->password;
+        $email = $user->email;
 
         Livewire::test(\App\Filament\Resources\Users\Pages\EditUser::class, ['record' => $user->getKey()])
             ->assertFormFieldIsHidden('password')
-            ->set('data.password', 'forced-password-1') // a crafted request
+            ->assertFormFieldIsDisabled('email')
+            ->set('data.password', 'forced-password-1') // crafted requests
+            ->set('data.email', 'staff@example.test')
             ->call('save')->assertHasNoFormErrors();
         $this->assertSame($hash, $user->fresh()->password);
+        $this->assertSame($email, $user->fresh()->email);
     }
 
     public function test_staff_create_a_property_and_it_is_audited(): void

@@ -20,7 +20,7 @@ if (window.L) {
     'skopje-center': [[41.9943, 21.4302], 1500, 'bottom'],
     'skopje': [[41.9961, 21.4317], 3200, 'right'],
     'skopje-suburbs': [[41.9961, 21.4317], 7000, 'top'],
-    'kvarner-bay': [[45.3259, 14.2755], 20000, 'top'],
+    'kvarner-bay': [[45.3259, 14.2755], 4000, 'top'],
   };
   const map = L.map('area-map', { scrollWheelZoom: false }).setView([42.005, 21.43], 11);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
@@ -44,6 +44,6 @@ if (window.L) {
       .bindTooltip(area.label, { permanent: true, direction: side, interactive: true })
       .bindPopup(list, { maxHeight: 220 });
   }
-  if (areas.length === 1 && areas[0].key === 'kvarner-bay') map.setView(places['kvarner-bay'][0], 9);
+  if (areas.length === 1 && areas[0].key === 'kvarner-bay') map.setView(places['kvarner-bay'][0], 11);
 }
 </script>

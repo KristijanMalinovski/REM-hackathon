@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectUsersTo('/portal');
+        $middleware->authenticateSessions(); // a new password signs out every other session
         // Run before `auth`, so a guest's ?lang= is remembered before the redirect to sign in.
         $middleware->prependToPriorityList(AuthenticatesRequests::class, SetLocale::class);
     })

@@ -35,7 +35,8 @@ class UserResource extends Resource
             ->components([
                 Section::make()->columns(2)->schema([
                     TextInput::make('name')->required()->maxLength(255),
-                    TextInput::make('email')->email()->required()->unique(ignoreRecord: true),
+                    // Locked too: changing it would let staff send themselves a password-reset link.
+                    TextInput::make('email')->email()->required()->unique(ignoreRecord: true)->disabledOn('edit'),
                     // Set once at creation; staff can never change an existing password.
                     TextInput::make('password')->password()->revealable()->minLength(8)->required()
                         ->visibleOn('create') // hidden fields are never saved
