@@ -1,16 +1,10 @@
 @extends('site.layout')
 @include('site._meta')
 @section('content')
-<div class="split contact">
-  <div>
-    <span class="kicker">{{ __('REM Group') }}</span>
-    <h1>{{ $page->t('title') }}</h1>
-    <div class="rows">
-      @include('site._channels')
-      @if (!empty($settings['whatsapp']))<a href="https://wa.me/{{ $settings['whatsapp'] }}">WhatsApp</a>@endif
-    </div>
-    <p>{{ $settings['address'][app()->getLocale()] ?? $settings['address']['en'] ?? '' }}</p>
-  </div>
+<div class="mobile-design contact-page">
+  @include('site.mobile.contact')
+</div>
+<div id="inquiry" @class(['show-inquiry' => request()->hasAny(['interest','property']) || $errors->any()])>
   @include('site._inquiry')
 </div>
 @endsection

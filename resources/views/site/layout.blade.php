@@ -9,33 +9,52 @@
 @endforeach
 <link rel="stylesheet" href="/css/app.css?v={{ filemtime(public_path('css/app.css')) }}">
 <link rel="stylesheet" href="/css/site.css?v={{ filemtime(public_path('css/site.css')) }}">
+<link rel="stylesheet" href="/css/mobile.css?v={{ filemtime(public_path('css/mobile.css')) }}">
+<link rel="stylesheet" href="/css/desktop.css?v={{ filemtime(public_path('css/desktop.css')) }}">
+<script defer src="/js/mobile.js?v={{ filemtime(public_path('js/mobile.js')) }}"></script>
 </head>
-<body class="site">
-<header class="hd"><div class="hd-in">
-  <a class="brand" href="{{ lurl('/') }}"><img src="/img/rem-mark.svg" alt="REM" width="85" height="39"></a>
-  <nav class="hd-nav" aria-label="{{ __('Main') }}">
-    @foreach (['buy' => 'Buy', 'rent' => 'Rent', 'stay' => 'Stay', 'invest' => 'Invest', 'services' => 'Services', 'pricing' => 'Pricing', 'about' => 'About'] as $url => $label)
-      <a href="{{ lurl($url) }}" @if (str_starts_with(url()->current(), lurl($url))) aria-current="page" @endif>{{ __($label) }}</a>
+<body class="site customer">
+@php
+  $nav = __('mobile.nav');
+  $current = request()->segment(in_array(request()->segment(1), ['en', 'tr']) ? 2 : 1);
+  $active = match ($current) {
+      'buy', 'sell', 'rent', 'stay', 'properties' => 'services',
+      default => $current,
+  };
+@endphp
+@include('site.mobile.navigation')
+<header class="site-header">
+  @include('site.mobile.brand', ['desktop' => true])
+  @if ($active === 'about')<img class="ornament" src="/img/desktop/ellipse.svg" alt="">@endif
+  <nav aria-label="{{ __('Main') }}">
+    @foreach (['services', 'about', 'pricing', 'invest', 'contact'] as $item)
+      <a href="{{ lurl($item) }}" @if ($active === $item) aria-current="page" @endif>{{ $nav[$item] }}</a>
     @endforeach
   </nav>
-  <span class="langs">@foreach (['mk' => 'МК', 'en' => 'EN', 'tr' => 'TR'] as $l => $name)<a href="{{ lurl_switch($l) }}" hreflang="{{ $l }}" @if (app()->getLocale() === $l) aria-current="true" @endif>{{ $name }}</a>@endforeach</span>
-  <a class="btn gold" href="{{ lurl('contact') }}">{{ __('Contact') }} ↗</a>
-</div></header>
+  <div class="preferences">
+    <button type="button" id="desktop-theme" role="switch" aria-checked="false" aria-label="{{ $nav['dark'] }}"></button>
+    @foreach (['en', 'mk', 'tr'] as $locale)
+      <a href="{{ lurl_switch($locale) }}" hreflang="{{ $locale }}" @if (app()->getLocale() === $locale) aria-current="true" @endif>{{ strtoupper($locale) }}</a>
+    @endforeach
+  </div>
+</header>
 <main>
   @if (session('ok'))<p class="ok">{{ session('ok') }}</p>@endif
   @if ($errors->any())<p class="err">{{ $errors->first() }}</p>@endif
   @yield('content')
 </main>
-<footer><div class="ft-in">
-  <a class="brand" href="{{ lurl('/') }}"><img src="/img/rem-mark.svg" alt="REM" width="85" height="39"></a>
-  <p><a href="tel:{{ str_replace(' ', '', $settings['phone'] ?? '') }}">{{ $settings['phone'] ?? '' }}</a> ·
-     <a href="mailto:{{ $settings['email'] ?? '' }}">{{ $settings['email'] ?? '' }}</a> ·
-     <a href="https://wa.me/{{ $settings['whatsapp'] ?? '' }}">WhatsApp</a> ·
-     <a href="https://instagram.com/{{ $settings['instagram'] ?? '' }}">Instagram</a>
-     @if (! empty($settings['facebook'])) · <a href="{{ $settings['facebook'] }}">Facebook</a>@endif</p>
-  <p>{{ $settings['address'][app()->getLocale()] ?? $settings['address']['en'] ?? '' }}</p>
-  <p><a href="{{ lurl('projects') }}">{{ __('Projects') }}</a> · <a href="{{ lurl('pricing') }}">{{ __('Pricing') }}</a> · <a href="{{ lurl('blog') }}">{{ __('Blog') }}</a> · <a href="{{ lurl('team') }}">{{ __('Team') }}</a> ·
-     <a href="{{ lurl('real-estate-agencies-macedonia') }}">{{ __('Real estate agency in Macedonia') }}</a> · <a href="{{ lurl('privacy') }}">{{ __('Privacy policy') }}</a> · <a href="/portal">{{ __('Investor portal') }}</a></p>
-  <p>© {{ date('Y') }} REM Group</p>
-</div></footer>
+<footer class="mobile-only mobile-footer">
+  @include('site.mobile.brand', ['line' => 4])
+  <div>{{ $nav['location'] }} <a href="mailto:{{ $settings['email'] ?? '' }}">{{ $settings['email'] ?? '' }}</a></div>
+</footer>
+<footer class="site-footer">
+  @include('site.mobile.brand', ['desktop' => true])
+  <nav>
+    @foreach (['home', 'services', 'about', 'pricing', 'contact'] as $item)
+      <a href="{{ lurl($item === 'home' ? '/' : $item) }}">{{ $nav[$item] }}</a>
+    @endforeach
+  </nav>
+  <span>{{ $nav['location'] }}</span>
+  <a href="mailto:{{ $settings['email'] ?? '' }}">{{ $settings['email'] ?? '' }}</a>
+</footer>
 </body></html>

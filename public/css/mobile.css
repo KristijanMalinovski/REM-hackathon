@@ -1,0 +1,152 @@
+@import url('mobile-fonts.css');
+
+.mobile-only {display:none}
+.mobile-design,.mobile-only {
+  --accent:#d4b979;
+  --alternate:#213750;
+  --muted:#cfd8e4;
+  font:400 16px/1.45 Poppins,Arial,sans-serif;
+  overflow-wrap:anywhere;
+  color:var(--ink);
+}
+.mobile-design :is(h1,h2,h3),#menu-title {
+  font:700 32px/1.05 'Cormorant Garamond',Georgia,serif;
+  margin:0;
+  color:var(--ink);
+}
+.mobile-design h1,#menu-title {font-size:44px}
+.mobile-design h3 {font-size:26px}
+.mobile-design p,.mobile-design small {margin:0;color:var(--muted)}
+.mobile-design small {font-size:13px}
+.mobile-design a,.mobile-only a {text-decoration:none}
+.eyebrow {font:600 11px/1.45 Inter,sans-serif;text-transform:uppercase;letter-spacing:1.35px;color:var(--accent)}
+.journey {max-width:620px;margin:auto;padding-bottom:42px}
+.intro,.paper,.strip,.channels,.mobile-hero {display:flex;flex-direction:column;gap:15px;align-items:flex-start}
+.intro {padding:34px 20px;gap:16px}
+.intro p {font-size:17px;margin-top:-3px}
+.intro a {font:600 14px/1.45 Inter,sans-serif;color:var(--accent)}
+.journey .intro {padding:32px 0}
+.paper {background:var(--panel);border:1px solid var(--line);padding:27px 18px;width:100%}
+.journey .paper + .paper {margin-top:14px;gap:12px}
+.mobile-design .tint {background:var(--alternate)}
+.action {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;font:600 14px/1.45 Inter,sans-serif;
+  color:var(--ink);border:1px solid var(--line);min-height:51px;
+}
+.action::after {content:'→';color:var(--accent);font:600 17px/1.45 Inter,sans-serif}
+.action.primary {background:var(--gold);border:none;color:#132540;min-height:49px}
+.action.primary::after {color:inherit}
+.action:hover {outline:1px solid var(--accent)}
+.journey .action,.strip .action:not(.primary),.rental-options {width:100%}
+.rental-options {border:0;padding:0}
+.rental-options summary::-webkit-details-marker {display:none}
+.rental-options[open] summary::after {transform:rotate(90deg)}
+.rental-options a {margin-top:8px;background:var(--alternate)}
+
+@media (max-width:760px) {
+  html:has(#navigation[open]) {overflow:hidden}
+  .customer {
+    --ink:#132540;--text:#132540;--panel:#fff;--tile:#fff;--bg:#fffbf2;--line:#d7cdba;
+    --mute:#46566b;--accent:#775a23;--alternate:#f4eee1;
+    --green:#206045;--red:#a32d2d;
+    color-scheme:light;background:var(--bg);color:var(--text);
+  }
+  .customer.night {
+    --ink:#fffbf2;--text:#fffbf2;--panel:#192d45;--tile:#192d45;--bg:#132540;
+    --line:#53657b;--mute:#cfd8e4;--accent:#d4b979;--alternate:#213750;
+    --green:#5fb89a;--red:#e58a8a;color-scheme:dark;
+  }
+  .mobile-design,.mobile-only {--accent:inherit;--alternate:inherit;--muted:var(--mute)}
+  .customer .hd,.customer .desktop-footer,.customer .desktop-content {display:none}
+  .mobile-only {display:block}
+  .customer main {padding:0 20px 40px}
+  .customer main:has(> .mobile-design) {padding:0}
+  .customer main > :is(.err,.ok) {margin:12px 20px}
+
+  .customer .journey {padding:0 20px 42px}
+  .mobile-bar,.customer .mobile-footer {background:#0c1828;color:#d3dde9;border:0}
+  .mobile-bar {display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+  .mobile-bar button {
+    display:grid;place-items:center;width:44px;height:44px;padding:0;
+    background:none;border:1px solid var(--gold);border-radius:2px;
+  }
+  .mobile-bar img,.mobile-footer img {width:auto}
+  .wordmark {display:flex;align-items:center;height:32px;gap:12px;font:36px/1 Italiana,serif;letter-spacing:-.82px;color:#d5b978}
+  .wordmark img {transform:rotate(90deg);margin:0 -12px}
+  .wordmark span {font:9px/1.45 'Lexend Exa',sans-serif;letter-spacing:-.2px}
+  .customer .mobile-footer {padding:24px 20px}
+  .mobile-footer .wordmark {font-size:37px}
+  .mobile-footer div {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px;font:13px/1.45 Inter,sans-serif}
+  .mobile-footer div a {color:inherit;font-weight:600}
+  #navigation {
+    margin:0 0 0 auto;width:min(326px,92vw);height:100%;max-height:none;max-width:none;
+    border:none;padding:0;color:var(--ink);background:var(--bg);overscroll-behavior:contain;
+  }
+  #navigation::backdrop {background:rgba(7,14,24,.78)}
+  @media (prefers-reduced-motion:no-preference) {
+    #navigation[open] {animation:slide-in .22s ease-out}
+    @keyframes slide-in {from {transform:translateX(100%)}}
+  }
+  .drawer-content {padding:20px}
+  .drawer-content nav {margin:14px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .drawer-content nav a,#theme-toggle {display:flex;align-items:center;justify-content:space-between;padding:10px;min-height:45px}
+  .drawer-content nav a::after {content:'';width:20px;height:20px;background:url(/img/mobile/NavigationChevron.svg) center no-repeat}
+  .night .drawer-content nav a::after {background-image:url(/img/mobile/NavigationChevronDark.svg)}
+  .drawer-content nav a[aria-current]::after {background-image:url(/img/mobile/CurrentPageCheckmark.svg)}
+  .night .drawer-content nav a[aria-current]::after {background-image:url(/img/mobile/CurrentPageCheckmarkDark.svg)}
+  .drawer-content .eyebrow {display:block;font-size:10px}
+  #theme-toggle,.locale-links a {border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px Inter,sans-serif;min-height:44px}
+  #theme-toggle {margin:6px 0}
+  #theme-toggle::after {content:'';width:20px;height:20px;background:url(/img/mobile/Group.svg) center no-repeat}
+  .night #theme-toggle::after {background-image:url(/img/mobile/GroupDark.svg)}
+  .drawer-content strong {display:block;font:600 11px Inter,sans-serif;color:var(--accent)}
+  .locale-links {display:flex;gap:6px;margin-top:8px}
+  .locale-links a {flex:1;display:grid;place-items:center;font-size:12px}
+  .drawer-content a[aria-current] {background:var(--alternate);border-color:var(--accent);color:var(--accent)}
+  .mobile-hero {
+    min-height:550px;padding:68px 20px 36px;justify-content:flex-end;
+    background:linear-gradient(#0c18281f,#0c182899 30%,#0c1828ed 68%,#0c1828fc),url(/img/mobile/SellersPropertyPhoto.png) center/cover;
+    --ink:#fffbf2;--accent:#d4b979;--muted:#d3dde9;
+  }
+  .mobile-hero p {font-size:17px}
+  .strip {padding:36px 20px}
+  .strip h2 {font-size:36px}
+  .strip .primary,.mobile-hero .primary {margin:3px 0 8px}
+  .strip .paper {gap:10px;padding:20px 18px}
+  .fact {display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding:13px 0;width:100%}
+  .fact + .fact {margin-top:-15px}
+  .fact h3:first-child {width:30%;flex-shrink:0;color:var(--accent)}
+  .service-photo {display:block;object-fit:cover}
+  .jumps {display:flex;flex-wrap:wrap;gap:16px;margin:12px 0}
+  .channels {padding:0 20px 24px}
+  .channels .tint {border-color:var(--accent)}
+  .customer .channels .grid:not(.wide) {grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .channels .grid .paper {padding:14px;gap:6px;font:600 14px/1.45 Inter,sans-serif}
+  .customer .contact {padding:0 20px 36px}
+  .customer main > h1 {font-weight:700}
+  .mobile-hero h1 {font-size:46px}
+  .pricing {padding:0 20px 32px}
+  .pricing .intro {padding-inline:0}
+  .pricing > .paper {margin-top:14px;gap:10px;padding-block:20px}
+  .pricing > .action {width:fit-content}
+  .pricing h2 {font-size:28px}
+  .pricing .amount {font:700 32px/1.05 'Cormorant Garamond',serif;color:var(--accent)}
+  .pricing p {font-size:15px}
+  .pricing .strip {margin:24px -20px -32px}
+  .pricing .strip b {display:block;color:var(--ink)}
+  .pricing .strip small {display:block;margin-top:6px}
+  .customer main a[href*="airbnb."],.customer main a[href*="wa.me"]:not(.action) {
+    display:inline-flex;padding:12px 16px;background:var(--gold);color:#132540;font-weight:600;text-decoration:none;
+  }
+  .customer .specs,.customer .kicker,.customer legend {color:var(--accent)}
+  .customer a.listing {background:var(--panel)}
+  .customer .listing p {border-color:var(--line)}
+  .customer :is(.filters,.inquiry) button {color:#132540}
+  .customer .filters {grid-template-columns:1fr}
+  .customer main dl {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .customer main dd {margin:0;text-align:right}
+  .customer main > img {max-width:100%;height:auto}
+  .customer main .service-photo {height:230px}
+  .customer main a.listing img {max-width:none}
+}

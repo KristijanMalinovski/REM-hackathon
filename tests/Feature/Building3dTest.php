@@ -1,5 +1,7 @@
 <?php
+
 namespace Tests\Feature;
+
 use App\Models\Property;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -8,6 +10,7 @@ use Tests\TestCase;
 class Building3dTest extends TestCase
 {
     use RefreshDatabase;
+
     protected $seed = true;
 
     public function test_home_lists_the_diamond_units_with_real_floors_and_unit_inquiry_links(): void
@@ -16,6 +19,7 @@ class Building3dTest extends TestCase
         $this->assertSame(10, Property::where('building', 'diamond')->whereNotNull('floor')->count()); // only floors the listings state
 
         $this->get('/en')->assertOk()
+            ->assertSeeInOrder(['class="hero-actions"', 'href="#diamond"', 'id="diamond"', 'data-b3d-browse', 'class="mobile-design home-page"'], false)
             ->assertSee('REM apartments in Diamond of Skopje')
             ->assertSeeInOrder(['Floor 19', 'Residence Opatija', 'Floor 18', 'Floor not published'])
             ->assertSee('Floor 19, as stated in the listing')

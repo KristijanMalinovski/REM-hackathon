@@ -1,15 +1,13 @@
 @extends('site.layout')
 @include('site._meta')
 @section('content')
-<h1>{{ $page->t('title') }}</h1>
-@foreach ($services as $s)
-<section class="card">
-  <h2>{{ $s->t('title') }}</h2>
-  @foreach ($s->plans->groupBy(fn ($pl) => $pl->t('group')) as $group => $plans)
-    @if ($group)<h3>{{ $group }}</h3>@endif
-    @foreach ($plans as $pl)@include('site._plan')@endforeach
-  @endforeach
-  <a href="{{ lurl('contact') }}?interest={{ $s->interest }}">{{ __('Inquire now') }}</a>
-</section>
-@endforeach
+<div class="mobile-design pricing">
+  @include('site.mobile.intro', ['copy' => __('mobile.pricing')])
+  @if ($services->contains('slug', 'cleaning'))
+    <a class="action" href="#cleaning">{{ __('mobile.pricing.jump') }}</a>
+  @endif
+  <div class="fee-grid">
+    @include('site.mobile.fees')
+  </div>
+</div>
 @endsection

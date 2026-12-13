@@ -1,15 +1,30 @@
 <?php
+
 namespace App\Http\Controllers;
-use App\Models\{Page, Property, Service};
+
+use App\Models\Page;
+use App\Models\Property;
+use App\Models\Service;
 use Illuminate\Http\Request;
 
 // Listings for the three property audiences. Same table, split by listing_type:
 // /buy = sale (REA), /rent = long_term, /stay = short_term (managed Airbnb units).
 class PropertyController extends Controller
 {
-    public function buy(Request $r) { return $this->listing($r, 'sale', 'buy'); }
-    public function rent(Request $r) { return $this->listing($r, 'long_term', 'rent'); }
-    public function stay(Request $r) { return $this->listing($r, 'short_term', 'stay'); }
+    public function buy(Request $r)
+    {
+        return $this->listing($r, 'sale', 'buy');
+    }
+
+    public function rent(Request $r)
+    {
+        return $this->listing($r, 'long_term', 'rent');
+    }
+
+    public function stay(Request $r)
+    {
+        return $this->listing($r, 'short_term', 'stay');
+    }
 
     private function listing(Request $r, string $listingType, string $slug)
     {
@@ -44,6 +59,7 @@ class PropertyController extends Controller
         return view('site.listings', [
             'page' => Page::where('slug', $slug)->firstOrFail(),
             'listingType' => $listingType,
+            'hasTour' => $listingType === 'short_term' && Property::published()->where('building', 'diamond')->exists(),
             'properties' => $properties,
             'types' => $base()->distinct()->orderBy('property_type')->pluck('property_type'),
             'municipalities' => $base()->whereNotNull('municipality')->distinct()->orderBy('municipality')->pluck('municipality'),
@@ -56,6 +72,7 @@ class PropertyController extends Controller
         abort_unless($property->published_at?->isPast(), 404);
         // Cross-sell: what a buyer or renter of this place may need next (renovation, furniture, 3D, cleaning, transfers).
         $audience = ['sale' => 'buyer', 'long_term' => 'renter', 'short_term' => 'guest'][$property->listing_type] ?? 'buyer';
+
         return view('site.property', [
             'p' => $property->load('images'),
             'services' => Service::listed()->where('status', 'active')->whereJsonContains('audiences', $audience)->get(),

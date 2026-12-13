@@ -1,12 +1,19 @@
 <?php
+
 namespace Tests\Feature;
-use App\Models\{AuditLog, Inquiry, Project, Property, User};
+
+use App\Models\AuditLog;
+use App\Models\Inquiry;
+use App\Models\Project;
+use App\Models\Property;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SiteTest extends TestCase
 {
     use RefreshDatabase;
+
     protected $seed = true;
 
     private function forSale(array $attrs = []): Property
@@ -22,14 +29,38 @@ class SiteTest extends TestCase
     {
         $this->forSale();
         foreach (['/', '/buy', '/buy/guide', '/rent', '/stay', '/stay?bedrooms=5', '/properties/sale-1', '/properties/rem-1268276185590675214',
-                  '/invest', '/projects', '/services', '/services/cleaning', '/pricing', '/team', '/blog', '/contact', '/contact?interest=invest',
-                  '/about', '/real-estate-agencies-macedonia', '/privacy'] as $url) {
+            '/invest', '/projects', '/services', '/services/cleaning', '/pricing', '/team', '/blog', '/contact', '/contact?interest=invest',
+            '/about', '/real-estate-agencies-macedonia', '/privacy'] as $url) {
             $this->get($url)->assertOk();
             $this->get('/en'.($url === '/' ? '' : $url))->assertOk();
         }
         $this->get('/tr/invest')->assertOk();
         $this->get('/sitemap.xml')->assertOk()->assertSee('/en/properties/sale-1');
         $this->get('/xx/buy')->assertNotFound();
+    }
+
+    public function test_property_journeys_link_to_local_listings_and_fees(): void
+    {
+        foreach (['', '/en', '/tr'] as $prefix) {
+            $this->get($prefix.'/services')->assertOk()->assertSee(url($prefix.'/sell'));
+            $this->get($prefix.'/buy/start')->assertOk()->assertSee(url($prefix.'/buy'))->assertSee('https://wa.me/');
+            $this->get($prefix.'/sell')->assertOk()->assertSee(url($prefix.'/pricing').'#selling');
+            $this->get($prefix.'/rent/start')->assertOk()->assertSee(url($prefix.'/stay'))->assertSee(url($prefix.'/rent'));
+        }
+    }
+
+    public function test_desktop_navigation_and_service_pages(): void
+    {
+        $this->get('/en')->assertOk()->assertSeeInOrder([
+            'site-header', 'Services', 'About us', 'Pricing', 'Investments', 'Contact', 'desktop-theme', 'EN', 'MK', 'TR',
+            'Leading Real Estate Agency in Macedonia', 'Buy a property', 'Sell a property', 'Rent a property',
+        ]);
+        $this->get('/en/pricing')->assertSeeInOrder(['Monthly subscriptions', 'One-off services', 'Deep and industrial cleaning', 'Individual services']);
+        foreach (['services', 'about', 'pricing', 'contact'] as $path) {
+            $html = $this->get('/tr/'.$path)->assertOk()->getContent();
+            $href = preg_quote(url('/tr/'.$path), '~');
+            $this->assertMatchesRegularExpression('~<header class="site-header">.*?href="'.$href.'"\s+aria-current="page"~s', $html);
+        }
     }
 
     public function test_language_comes_from_the_url(): void

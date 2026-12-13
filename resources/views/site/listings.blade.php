@@ -3,6 +3,9 @@
 @section('content')
 <h1>{{ $page->t('title') }}</h1>
 @if ($page->t('body'))<p>{{ $page->t('body') }}</p>@endif
+@if ($listingType === 'short_term' && $hasTour)
+  <a class="mobile-only" href="{{ lurl('/') }}#diamond">{{ __('Explore in 3D') }} →</a>
+@endif
 @if ($listingType === 'sale')<p><a href="{{ lurl('buy/guide') }}">{{ __('How buying with REM works') }}</a></p>@endif
 <form method="get" class="filters">
   @if ($types->count() > 1)

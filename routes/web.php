@@ -1,8 +1,10 @@
 <?php
+
 use App\Http\Controllers\PortalController as P;
 use App\Http\Controllers\PropertyController as L;
 use App\Http\Controllers\SiteController as S;
-use App\Http\Middleware\{SetLocale, TrackAttribution};
+use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\TrackAttribution;
 use Illuminate\Support\Facades\Route;
 
 // Public website. Registered twice: Macedonian at /, English and Turkish under /en and /tr.
@@ -10,6 +12,9 @@ $site = function () {
     Route::get('/', [S::class, 'home']);
 
     // Buyers (REA), renters and guests (REM). One detail URL for every listing keeps rem.mk's indexed links alive.
+    Route::view('/buy/start', 'site.journey', ['journey' => 'buy']);
+    Route::view('/sell', 'site.journey', ['journey' => 'sell']);
+    Route::view('/rent/start', 'site.journey', ['journey' => 'rent']);
     Route::get('/buy', [L::class, 'buy']);
     Route::get('/buy/guide', [S::class, 'page'])->defaults('slug', 'buying-guide');
     Route::get('/rent', [L::class, 'rent']);
@@ -36,7 +41,11 @@ $site = function () {
 };
 
 Route::middleware([SetLocale::class, TrackAttribution::class])->group(function () use ($site) {
-    Route::get('/lang/{l}', function (string $l) { session(['locale' => $l]); return back(); })->whereIn('l', SetLocale::LOCALES);
+    Route::get('/lang/{l}', function (string $l) {
+        session(['locale' => $l]);
+
+        return back();
+    })->whereIn('l', SetLocale::LOCALES);
     Route::get('/sitemap.xml', [S::class, 'sitemap']);
 
     // Investor portal (private, invite-only: REM staff create accounts after a call).
