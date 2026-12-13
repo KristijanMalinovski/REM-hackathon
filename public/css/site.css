@@ -88,3 +88,5 @@
 .photos {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
 .photos img {width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
 .photos img:first-child {grid-column:1/-1;aspect-ratio:2;max-height:560px}
+div.area-map {position:relative;z-index:0;height:440px}
+.area-list {display:grid;gap:6px}

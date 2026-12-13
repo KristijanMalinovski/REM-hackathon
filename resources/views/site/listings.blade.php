@@ -35,19 +35,19 @@
   <button>{{ __('Filter') }}</button>
   @if (request()->except('page'))<a href="{{ url()->current() }}">{{ __('Clear filters') }}</a>@endif
 </form>
-<p>{{ $properties->total() }} {{ __('properties') }}</p>
+@if ($properties->total())<p>{{ $properties->total() }} {{ __('properties') }}</p>@endif
 @if ($properties->isNotEmpty())
+@include('site._areamap', ['items' => $properties->items()])
 <div class="grid wide">
 @foreach ($properties as $p) @include('site._card') @endforeach
 </div>
-@include('site._map', ['region' => request('region', 'skopje'), 'pin' => $listingType === 'short_term' && $hasTour && ! request('region')])
 @elseif ($stays->isNotEmpty())
-  <p>{{ __('Nothing is listed for long-term rent right now. These REM apartments are rented as short stays, booked on Airbnb.') }}</p>
-  <h2>{{ __('REM short stays') }}</h2>
+  <p>{{ $listingType === 'sale' ? __('Nothing is listed for sale right now. The apartments below are not for sale: they are homes REM manages as short stays.') : __('Nothing is listed for long-term rent right now. These REM apartments are rented as short stays, booked on Airbnb.') }}</p>
+  <h2>{{ $listingType === 'sale' ? __('Homes REM manages') : __('REM short stays') }}</h2>
+  @include('site._areamap', ['items' => $stays])
   <div class="grid wide">@foreach ($stays as $p) @include('site._card') @endforeach</div>
-  @include('site._map', ['region' => 'skopje', 'pin' => true])
   <h2>{{ __('Tell us what you are looking for') }}</h2>
-  @include('site._inquiry', ['interest' => 'rent'])
+  @include('site._inquiry', ['interest' => $listingType === 'sale' ? 'buy' : 'rent'])
 @else
   <p>{{ __('No properties match.') }}</p>
   {{-- Empty /buy must still convert: ask what they are looking for. --}}

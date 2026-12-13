@@ -288,7 +288,11 @@
     "all listing photos": "сите фотографии од огласот",
     "3D view": "3D приказ",
     "Approximate area. Exact address on request.": "Приближна локација. Точна адреса на барање.",
+    "Approximate location. Exact address on request.": "Приближна локација. Точна адреса на барање.",
     "The pin marks the Diamond of Skopje complex, not the apartment itself. Exact address on request.": "Ознаката го покажува комплексот Diamond of Skopje, не самиот стан. Точна адреса на барање.",
     "Nothing is listed for long-term rent right now. These REM apartments are rented as short stays, booked on Airbnb.": "Моментално нема огласи за долгорочен закуп. Овие станови на REM се издаваат за краток престој, преку Airbnb.",
-    "REM short stays": "Краток престој со REM"
+    "REM short stays": "Краток престој со REM",
+    "Nothing is listed for sale right now. The apartments below are not for sale: they are homes REM manages as short stays.": "Моментално нема огласи за продажба. Становите подолу не се на продажба: тоа се домови со кои REM управува за краток престој.",
+    "Homes REM manages": "Домови со кои управува REM",
+    "Circles show the area only, not exact addresses. Click a label to see the apartments.": "Круговите ја покажуваат само областа, не точните адреси. Кликнете на ознака за да ги видите становите."
 }

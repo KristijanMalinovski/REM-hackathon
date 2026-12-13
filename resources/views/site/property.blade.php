@@ -33,7 +33,7 @@
 @endif
 
 <h2>{{ __('Location') }}</h2>
-@include('site._map', ['region' => $p->region, 'pin' => $p->building === 'diamond'])
+@include('site._map', ['region' => $p->region, 'pin' => $p->building === 'diamond', 'lat' => $p->lat, 'lng' => $p->lng])
 
 <p>
   @if ($p->external_url)<a href="{{ $p->external_url }}" rel="noopener">{{ __('Book on Airbnb') }}</a> ·@endif

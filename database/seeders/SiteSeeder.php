@@ -1,6 +1,13 @@
 <?php
+
 namespace Database\Seeders;
-use App\Models\{Faq, Page, Property, Service, Setting, TeamMember};
+
+use App\Models\Faq;
+use App\Models\Page;
+use App\Models\Property;
+use App\Models\Service;
+use App\Models\Setting;
+use App\Models\TeamMember;
 use Illuminate\Database\Seeder;
 
 // Content as published on rem.mk (December 2026), English only. mk/tr are added through the admin panel later.
@@ -15,7 +22,9 @@ class SiteSeeder extends Seeder
             'instagram' => 'remrealestate.mk',
             'address' => ['en' => 'Sv. Kiril i Metodij 3, Skopje'],
             'stat_locations' => 90,
-        ] as $key => $value) Setting::create(['key' => $key, 'value' => $value]);
+        ] as $key => $value) {
+            Setting::create(['key' => $key, 'value' => $value]);
+        }
 
         $en = fn ($v) => $v === null ? null : ['en' => $v];
 
@@ -78,18 +87,21 @@ class SiteSeeder extends Seeder
                 'region' => $regions[$r['region']], 'country' => $r['region'] === 'Kvarner Bay Croatia' ? 'HR' : 'MK',
                 'bedrooms' => $r['bedrooms'] ?: null, 'bathrooms' => $r['bathrooms'] ?: null,
                 'area_m2' => $r['area_m2'] ?: null, 'guests' => $r['guests'] ?: null,
+                'lat' => $r['lat'] ?: null, 'lng' => $r['lng'] ?: null,
                 'airbnb_id' => $r['airbnb_id'], 'external_url' => 'https://www.airbnb.com/rooms/'.$r['airbnb_id'],
                 'is_featured' => (bool) $r['is_featured'], 'sort_order' => $i + 1, 'published_at' => now(),
             ]);
             $p->images()->create(['url' => $r['first_image_url'], 'alt' => $en($r['title'])]);
         }
 
-        foreach ([['Filip Dimitrov', 'Founder'], ['Jordan Milenkov', 'Manager'], ['Leon Stojanovski', 'Manager'], ['Luka Trendafilovik', 'Manager'], ['Zivko Churukovski', 'Manager']] as $i => [$name, $role])
+        foreach ([['Filip Dimitrov', 'Founder'], ['Jordan Milenkov', 'Manager'], ['Leon Stojanovski', 'Manager'], ['Luka Trendafilovik', 'Manager'], ['Zivko Churukovski', 'Manager']] as $i => [$name, $role]) {
             TeamMember::create(['name' => $name, 'role' => $en($role), 'sort_order' => $i + 1]);
+        }
 
         // Answers are not readable on rem.mk without JavaScript: fill them in the admin panel. Unanswered FAQs stay hidden.
-        foreach (['What services does REM provide?', 'How does property management work?', 'How are prices determined?', 'Can REM help with short-term rental?', 'Can I contact REM from abroad?', 'How do I submit property details?'] as $i => $q)
+        foreach (['What services does REM provide?', 'How does property management work?', 'How are prices determined?', 'Can REM help with short-term rental?', 'Can I contact REM from abroad?', 'How do I submit property details?'] as $i => $q) {
             Faq::create(['question' => $en($q), 'sort_order' => $i + 1]);
+        }
 
         // One row per fixed page: titles (en + mk) and search titles. Bodies are written by the content team.
         foreach ([
@@ -108,6 +120,8 @@ class SiteSeeder extends Seeder
             'contact' => ['Contact', 'Контакт', 'Contact - REM Real Estate'],
             'real-estate-agencies-macedonia' => ['Leading Real Estate Agency in Macedonia', 'Водечка агенција за недвижности во Македонија', 'Leading Real Estate Agency in Macedonia - REM'],
             'privacy' => ['Privacy policy', 'Политика за приватност', 'Privacy policy - REM Real Estate'],
-        ] as $slug => [$title, $mk, $meta]) Page::create(['slug' => $slug, 'title' => ['en' => $title, 'mk' => $mk], 'meta_title' => $en($meta)]);
+        ] as $slug => [$title, $mk, $meta]) {
+            Page::create(['slug' => $slug, 'title' => ['en' => $title, 'mk' => $mk], 'meta_title' => $en($meta)]);
+        }
     }
 }

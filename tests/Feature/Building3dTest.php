@@ -34,6 +34,7 @@ class Building3dTest extends TestCase
         $this->get('/en/properties/rem-1738665580671035714')->assertOk()->assertSee('id="diamond"', false)->assertSee('openstreetmap.org', false);
         $this->get('/en/properties/rem-1268276185590675214')->assertOk()->assertDontSee('id="diamond"', false);
         $this->get('/en/rent')->assertOk()->assertSee('REM short stays')->assertSee('Residence Opatija');
+        $this->get('/en/buy')->assertOk()->assertSee('are not for sale')->assertSee('leaflet.js', false)->assertSee('Diamond of Skopje')->assertSee('Residence Opatija');
 
         $this->get('/')->assertOk()->assertSee('Кат 19')->assertSee('Дневна соба');
         $this->get('/en/contact?interest=stay&property=rem-1738665580671035714')->assertOk()->assertSee('Residence Opatija');
