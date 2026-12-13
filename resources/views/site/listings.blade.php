@@ -40,6 +40,14 @@
 <div class="grid wide">
 @foreach ($properties as $p) @include('site._card') @endforeach
 </div>
+@include('site._map', ['region' => request('region', 'skopje'), 'pin' => $listingType === 'short_term' && $hasTour && ! request('region')])
+@elseif ($stays->isNotEmpty())
+  <p>{{ __('Nothing is listed for long-term rent right now. These REM apartments are rented as short stays, booked on Airbnb.') }}</p>
+  <h2>{{ __('REM short stays') }}</h2>
+  <div class="grid wide">@foreach ($stays as $p) @include('site._card') @endforeach</div>
+  @include('site._map', ['region' => 'skopje', 'pin' => true])
+  <h2>{{ __('Tell us what you are looking for') }}</h2>
+  @include('site._inquiry', ['interest' => 'rent'])
 @else
   <p>{{ __('No properties match.') }}</p>
   {{-- Empty /buy must still convert: ask what they are looking for. --}}

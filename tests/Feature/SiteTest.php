@@ -53,7 +53,7 @@ class SiteTest extends TestCase
     {
         $this->get('/en')->assertOk()->assertSeeInOrder([
             'site-header', 'Services', 'About us', 'Pricing', 'Investments', 'Contact', 'desktop-theme', 'EN', 'MK', 'TR',
-            'REM apartments in Diamond of Skopje', 'Buy a property', 'Sell a property', 'Rent a property',
+            'Leading Real Estate Agency in Macedonia', 'Buy a property', 'Sell a property', 'Rent a property',
         ]);
         $this->get('/en/pricing')->assertSeeInOrder(['Monthly subscriptions', 'One-off services', 'Deep and industrial cleaning', 'Individual services']);
         foreach (['services', 'about', 'pricing', 'contact'] as $path) {

@@ -13,17 +13,26 @@
 @endphp
 <link rel="stylesheet" href="/js/gallery.css?v={{ filemtime(public_path('js/gallery.css')) }}">
 <link rel="stylesheet" href="/css/building3d.css?v={{ filemtime(public_path('css/building3d.css')) }}">
-<section class="b3d" id="diamond" aria-labelledby="b3d-title" data-v="{{ filemtime(public_path('js/building3d-scene.js')) }}" data-g="{{ filemtime(public_path('js/gallery.js')) }}">
+<section @class(['b3d', 'single' => $single ?? false]) id="diamond" aria-labelledby="b3d-title" data-v="{{ filemtime(public_path('js/building3d-scene.js')) }}" data-g="{{ filemtime(public_path('js/gallery.js')) }}">
   <div class="b3d-stage" data-b3d-stage>
     <img class="b3d-poster" src="/images/diamond-model.webp" alt="{{ __('Simplified 3D model of the Diamond complex at dusk') }}" width="749" height="561" onerror="this.remove()">
     <div class="b3d-intro">
+    @if ($single ?? false)
+      <p class="b3d-eyebrow">Diamond of Skopje</p>
+      <h2 id="b3d-title">{{ __('3D view') }}</h2>
+      <div class="b3d-cta">
+        <button type="button" class="b3d-btn gold" data-unit="{{ $units->first()->slug }}">{{ __('View interior in 3D') }}</button>
+        <button type="button" class="b3d-btn" data-b3d-start hidden>{{ __('Explore in 3D') }}</button>
+      </div>
+    @else
       <p class="b3d-eyebrow">{{ __('Explore properties') }}</p>
-      <h1 id="b3d-title">{{ __('REM apartments in Diamond of Skopje') }}</h1>
+      <h1 id="b3d-title">{{ __('mobile.home.title') }}</h1>
       <p class="b3d-lede">{{ __(':count apartments in Limak’s Diamond complex are managed by REM. Choose one to see its floor and walk through it room by room.', ['count' => $units->count()]) }}</p>
       <div class="b3d-cta">
         <a class="b3d-btn gold" href="#b3d-list" data-b3d-browse aria-controls="b3d-list" aria-expanded="false">{{ __('Browse the :count apartments', ['count' => $units->count()]) }}</a>
         <button type="button" class="b3d-btn" data-b3d-start hidden>{{ __('Explore in 3D') }}</button>
       </div>
+    @endif
     </div>
     <p class="b3d-status" data-b3d-status role="status"></p>
     <div class="b3d-tip" data-b3d-tip hidden></div>

@@ -53,6 +53,11 @@ return [
         'sellers' => 'Satıcılar',
         'renters' => 'Kiracılar',
         'other' => 'Diğer hizmetler',
+        'renovation' => 'Tadilat öncesi ve sonrası',
+        'renovation_intro' => 'Aynı dairenin tadilat öncesi ve sonrası halini karşılaştırmak için kaydırın.',
+        'before' => 'Önce',
+        'after' => 'Sonra',
+        'example' => 'Yapay zekâ ile üretilmiş görseldir, gerçek bir dairenin fotoğrafı değildir.',
     ],
     'about' => [
         'label' => 'REM hakkında',

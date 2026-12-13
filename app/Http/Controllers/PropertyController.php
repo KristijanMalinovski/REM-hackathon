@@ -56,7 +56,13 @@ class PropertyController extends Controller
             }, fn ($q) => $q->orderBy('sort_order')->latest('published_at'))
             ->paginate(24)->withQueryString();
 
+        // Nothing to rent long-term: show REM's real short stays instead of an empty page, labelled as what they are.
+        $stays = $listingType === 'long_term' && $properties->total() === 0 && ! $r->query()
+            ? Property::published()->where('listing_type', 'short_term')->with('images')->orderBy('sort_order')->get()
+            : collect();
+
         return view('site.listings', [
+            'stays' => $stays,
             'page' => Page::where('slug', $slug)->firstOrFail(),
             'listingType' => $listingType,
             'hasTour' => $listingType === 'short_term' && Property::published()->where('building', 'diamond')->exists(),

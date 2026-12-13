@@ -17,10 +17,11 @@ body{overflow-x:clip}
 .b3d-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;transition:opacity .6s}
 .b3d.live .b3d-poster{opacity:0;pointer-events:none}
 
-.b3d-intro{position:absolute;z-index:2;left:max(24px,calc(50vw - 544px));bottom:72px;max-width:min(560px,calc(100% - 48px));pointer-events:none}
+.b3d-intro{position:absolute;z-index:2;left:max(24px,calc(50vw - 544px));top:72px;bottom:72px;display:flex;flex-direction:column;align-items:flex-start;max-width:min(560px,calc(100% - 48px));pointer-events:none}
+.b3d-intro .b3d-lede{margin-bottom:auto}
 .b3d-intro a,.b3d-intro button{pointer-events:auto}
 .b3d-eyebrow{color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
-.b3d h1{font-size:clamp(40px,6vw,76px);line-height:1.02}
+.b3d h1{font-size:clamp(28px,3vw,40px);line-height:1.1}
 .b3d-lede{color:var(--text);opacity:.86;max-width:46ch;margin:18px 0 26px}
 .b3d-status{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 14px;max-width:80%;text-align:center;background:rgba(12,24,40,.85);color:var(--ink);font-size:13px;pointer-events:none}
 .b3d-status:empty{display:none}
@@ -174,7 +175,7 @@ body:has(.b3d-unit.on){overflow:hidden}
 @media (max-width:899px){
   .b3d-stage{height:calc(100svh - 110px);min-height:520px}
   .b3d-stage::after{background:linear-gradient(0deg,rgba(12,24,40,.95) 0%,rgba(12,24,40,.6) 45%,rgba(12,24,40,0) 75%)}
-  .b3d-intro{bottom:56px}
+  .b3d-intro{top:32px;bottom:56px}
   .b3d-lede{font-size:14px;margin:12px 0 18px}
   .b3d-note{left:24px;text-align:left}
   .b3d.js.listing .b3d-list{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:70%}
@@ -188,3 +189,8 @@ body:has(.b3d-unit.on){overflow:hidden}
   .b3d-thumbs .swiper-slide{width:72px;height:50px}
 }
 @media (prefers-reduced-motion:reduce){.b3d *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* One apartment's page: a shorter stage, and no list. */
+.b3d-intro h2{font-size:clamp(28px,3vw,40px);margin-bottom:auto}
+.b3d.single .b3d-stage{height:70svh;max-height:720px}
+.b3d.single:not(.js) .b3d-list{display:none}

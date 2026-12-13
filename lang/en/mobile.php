@@ -53,6 +53,11 @@ return [
         'sellers' => 'Sellers',
         'renters' => 'Renters',
         'other' => 'Other services',
+        'renovation' => 'Before and after renovation',
+        'renovation_intro' => 'Drag the slider to compare the same apartment before and after renovation.',
+        'before' => 'Before',
+        'after' => 'After',
+        'example' => 'AI-generated image, not a photo of a real apartment.',
     ],
     'about' => [
         'label' => 'About REM',

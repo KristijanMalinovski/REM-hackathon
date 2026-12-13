@@ -7,6 +7,12 @@
   @if ($p->listing_type !== 'short_term') · {{ __('status.'.$p->status) }}@endif</p>
 @include('site._price')
 
+@foreach ($p->images->groupBy('kind') as $kind => $imgs)
+  @if ($kind !== 'photo')<h2>{{ __('image.'.$kind) }}</h2>@endif
+  <div class="photos">@foreach ($imgs as $img)<img src="{{ $img->url }}" alt="{{ $img->t('alt') }}" loading="lazy">@endforeach</div>
+@endforeach
+
+
 <dl>
   @if ($p->area_m2)<dt>{{ __('Area') }}</dt><dd>{{ $p->area_m2 }} m²</dd>@endif
   @if ($p->bedrooms)<dt>{{ __('Bedrooms') }}</dt><dd>{{ $p->bedrooms }}</dd>@endif
@@ -22,10 +28,12 @@
 @if ($p->t('features'))<ul>@foreach ($p->t('features') as $f)<li>{{ $f }}</li>@endforeach</ul>@endif
 @if ($p->t('description'))<p>{{ $p->t('description') }}</p>@endif
 
-@foreach ($p->images->groupBy('kind') as $kind => $imgs)
-  @if ($kind !== 'photo')<h2>{{ __('image.'.$kind) }}</h2>@endif
-  @foreach ($imgs as $img)<img src="{{ $img->url }}" alt="{{ $img->t('alt') }}" loading="lazy">@endforeach
-@endforeach
+@if ($p->building === 'diamond')
+  @include('site._building3d', ['single' => true, 'units' => collect([(clone $p)->setRelation('images', $p->images->whereNotNull('room')->values())])])
+@endif
+
+<h2>{{ __('Location') }}</h2>
+@include('site._map', ['region' => $p->region, 'pin' => $p->building === 'diamond'])
 
 <p>
   @if ($p->external_url)<a href="{{ $p->external_url }}" rel="noopener">{{ __('Book on Airbnb') }}</a> ·@endif
