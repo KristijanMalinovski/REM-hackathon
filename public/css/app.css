@@ -1,0 +1,77 @@
+/* Tokens from the Figma "Team 8 space" homepage: navy surfaces, muted gold, Cormorant Garamond + Inter, square outlines. Shared by the public site and the portal. */
+@import url('https://fonts.bunny.net/css?family=cormorant-garamond:500,600|inter:400,500,600&display=swap');
+:root{--bg:#0c1828;--panel:#132540;--tile:#1a2f4a;--chip:#25364d;--line:#2c4566;--gold:#d4b979;--ink:#fffbf2;--text:#ece6d8;--mute:#9fabbd;--green:#5fb89a;--red:#e58a8a;--wrap:1088px}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:var(--ink);line-height:1.08;margin:48px 0 16px}
+h1{font-size:clamp(36px,5vw,60px);margin-top:40px}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-weight:600;color:var(--ink)}
+small,.demo{color:var(--mute)}
+ol,ul{padding-left:20px}li{margin:6px 0}li::marker{color:var(--gold)}
+
+/* Header: logo, uppercase nav, language chips, gold CTA. */
+.hd{position:sticky;top:0;z-index:20;background:rgba(12,24,40,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--chip)}
+.hd-in{max-width:calc(var(--wrap) + 48px);margin:auto;padding:0 24px;min-height:84px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{display:block;width:85px;height:39px}
+.brand small{font:600 10px/1 Inter,sans-serif;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.hd-nav{display:flex;gap:22px;margin:0 auto}
+.hd-nav a,.side a{font:500 11px/1.45 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap}
+.hd-nav a{padding:6px 0;border-bottom:1px solid transparent}
+.hd-nav a:hover,.hd-nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
+.langs{display:flex;gap:2px;background:var(--chip);border-radius:2px;padding:3px}
+.langs a{font:600 10px/1 Inter,sans-serif;letter-spacing:.09em;text-decoration:none;color:var(--mute);padding:6px 8px;border-radius:2px}
+.langs a:hover{color:var(--ink)}.langs a[aria-current]{color:var(--gold);background:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:1px solid var(--ink);color:var(--ink);font:500 14px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--bg)}.btn.gold:hover{background:#e2cb93;color:var(--bg)}
+@media(max-width:899px){
+  .hd-in{flex-wrap:wrap;gap:12px 16px;min-height:64px;padding:10px 16px 0}
+  .hd .btn{margin-left:auto;padding:10px 14px}
+  .hd-nav{order:9;flex-basis:100%;margin:0 -16px;padding:4px 16px 10px;overflow-x:auto;scrollbar-width:none}
+}
+
+/* Page frame. */
+main{max-width:calc(var(--wrap) + 48px);margin:auto;padding:8px 24px 96px}
+footer{border-top:1px solid var(--chip);color:var(--mute);font-size:13px}
+footer .ft-in{max-width:calc(var(--wrap) + 48px);margin:auto;padding:28px 24px 40px}
+footer p{margin:6px 0}footer a{color:var(--text)}
+
+/* Portal: same header, plus a sidebar. */
+.side{background:var(--panel);border-top:1px solid var(--line);position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex}
+.side a{flex:1;text-align:center;padding:16px 2px;color:var(--mute);font-size:10px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
+.side a:hover{color:var(--ink)}
+.side a.on{color:var(--gold);box-shadow:inset 0 2px var(--gold)}
+@media(min-width:900px){
+  .side{top:85px;right:auto;width:220px;flex-direction:column;padding:24px 0;border-top:0;border-right:1px solid var(--line)}
+  .side a{flex:none;text-align:left;padding:14px 28px;font-size:12px;letter-spacing:.06em}
+  .side a.on{background:var(--tile);box-shadow:inset 3px 0 var(--gold)}
+  .side~main{margin-left:220px;max-width:1000px;padding:8px 40px 64px}
+}
+
+/* Content blocks. */
+.card{display:block;background:var(--panel);border:1px solid var(--line);padding:18px;margin:12px 0;color:inherit;text-decoration:none;transition:border-color .2s,background .2s}
+a.card:hover{border-color:var(--gold);background:var(--tile)}
+.card b{color:var(--ink);font-weight:600}
+.card img{display:block;aspect-ratio:3/2;object-fit:cover;margin-bottom:12px;background:var(--tile)}
+.hero strong{display:block;font:500 44px/1.1 'Cormorant Garamond',serif;color:var(--ink);margin:6px 0}
+.card strong{display:block;font-size:24px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid>.card{margin:0}.wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;color:var(--ink);font-weight:500}summary::marker{color:var(--gold)}
+
+/* Forms. */
+img,progress,input:not([type=radio]){width:100%}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:10px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--gold)}
+select,textarea{width:100%}progress{accent-color:var(--gold)}
+label{display:block;margin:12px 0;color:var(--mute);font-size:14px}
+fieldset{border:1px solid var(--line);margin:16px 0}legend{color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:0 6px}
+button{width:100%;padding:14px;border:1px solid var(--gold);border-radius:0;background:var(--gold);color:var(--bg);font:500 15px Inter,sans-serif;cursor:pointer}
+button:hover{background:#e2cb93}button:disabled{opacity:.4}
+.up,.ok{color:var(--green)}.err{color:var(--red)}.demo{font-size:13px}
