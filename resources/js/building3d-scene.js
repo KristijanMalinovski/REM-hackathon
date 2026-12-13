@@ -149,7 +149,7 @@ export function mount(stage, units, { onFloor, onHover }) {
         }
       }
       scene.add(g);
-      floors.push({ group: g, level, glass, strip, baseY: level * H });
+      floors.push({ group: g, level, ti, glass, strip, baseY: level * H });
     }
   });
 
@@ -188,9 +188,9 @@ export function mount(stage, units, { onFloor, onHover }) {
     }
     const lit = hoverLevel ?? focusLevel;
     shellMats.forEach((m, lv) => { m.opacity = lv === lit ? (lv === focusLevel ? 0.12 : 0.4) : 0; });
-    datum.visible = focusLevel != null && lift > 0.01;
+    datum.visible = focusLevel != null && lift > 0.01 && !inside;
     if (datum.visible) { datum.position.y = focusLevel * H + 0.4; dp.material.opacity = 0.07 * lift; }
-    plateLights.forEach(l => { l.intensity = focusLevel != null ? 260 * lift : 0; if (focusLevel != null) l.position.y = focusLevel * H + 2.2; });
+    plateLights.forEach(l => { l.intensity = focusLevel != null ? (inside ? 25 : 260) * lift : 0; if (focusLevel != null) l.position.y = focusLevel * H + 2.2; });
   }
 
   async function fly(toPos, toTarget, dur = 1500) {
@@ -204,47 +204,56 @@ export function mount(stage, units, { onFloor, onHover }) {
   controls.addEventListener('start', pauseSpin);
   controls.addEventListener('end', resumeSpin);
 
-  // Apartment interior (interior.js): the building is hidden and one apartment's rooms take its place.
-  let inside = null; // { group, spots, labels, hidden, cam, target, room, onSelect, onMove }
+  // Apartment interior (interior.js), set into the building: it stands on the cut floor of the middle tower, under the
+  // lifted storeys. The tower is illustrative (not published), and the page says so.
+  let inside = null; // { group, spots, labels, hidden, room, onSelect, onMove }
+  const HOME = 1, SCALE = 1.45; // which tower, and how much of its footprint the rooms fill
   const settle = () => tweens.splice(0).forEach(tw => { tw.fn(1); tw.done(); });
   const insideDist = w => (w + 2.5) / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2 * Math.min(1, camera.aspect));
-  const insideLimits = () => { controls.minDistance = 6; controls.maxDistance = insideDist(Math.max(inside.width, inside.depth)) * 1.6; };
+  const world = v => v.multiplyScalar(SCALE).add(inside.group.position);
+  const slide = to => { const from = shift; return tween(700, k => { shift = from + (to - from) * k; resize(); }); };
 
   function room(i, dur = 900) {
     if (!inside) return;
     inside.room = i;
     const s = inside.spots[i];
-    const tgt = s ? s.centre.clone().add(new THREE.Vector3(0, 1, -s.depth * 0.3)) : new THREE.Vector3(0, 0, 0);
-    const dist = s ? insideDist(s.size + 2) : insideDist(Math.max(inside.width, inside.depth * 1.3));
+    const tgt = world(s ? s.centre.clone().add(new THREE.Vector3(0, 0.6, -s.depth * 0.25)) : new THREE.Vector3(0, 0.6, 0));
+    const dist = s ? insideDist(s.size * SCALE + 4) : insideDist(inside.width * SCALE * 1.2);
+    // Looking in from the front, low enough to pass under the lifted storeys.
+    const dir = s ? new THREE.Vector3(0, 0.7, 0.71) : new THREE.Vector3(0.16, 0.56, 0.81).normalize();
     inside.labels.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
     inside.onSelect(i);
     settle();
-    fly(tgt.clone().add(new THREE.Vector3(0, 0.82, 0.57).multiplyScalar(dist)), tgt, dur);
+    slide(0);
+    fly(tgt.clone().add(dir.multiplyScalar(dist)), tgt, dur);
   }
 
   // Keeps the room name tags (and whatever follows the selected room) on their rooms.
   const project = v => { const p = v.clone().project(camera), b = stage.getBoundingClientRect(); return [(p.x + 1) / 2 * b.width, (1 - p.y) / 2 * b.height]; };
   function follow() {
     inside.spots.forEach((s, i) => {
-      const [x, y] = project(s.centre.clone().setY(1.5));
+      const [x, y] = project(world(s.centre.clone().setY(1.5)));
       inside.labels[i].style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
     });
     const s = inside.spots[inside.room];
-    if (s) inside.onMove(...project(s.centre.clone().add(new THREE.Vector3(0, 1.8, -s.depth * 0.2))));
+    if (s) inside.onMove(...project(world(s.centre.clone().add(new THREE.Vector3(0, 1.8, -s.depth * 0.2)))));
   }
 
   const api = {
-    enter(rooms, { labels, onSelect, onMove }) {
+    enter(rooms, level, { labels, onSelect, onMove }) {
       api.leave();
       settle(); pauseSpin(); pointer = null; onHover(null);
       const built = interior(rooms);
-      const hidden = scene.children.filter(o => !o.isLight && o.visible);
+      // Open up the home tower's cut floor: everything on it but the slab makes way for the rooms.
+      const hidden = floors.find(f => f.ti === HOME && f.level === level).group.children.slice(1).filter(o => o.visible);
       hidden.forEach(o => { o.visible = false; });
+      const [x, z] = TOWERS[HOME];
+      built.group.position.set(x, level * H + 0.35 + 0.16 * SCALE, z);
+      built.group.scale.setScalar(SCALE);
       scene.add(built.group);
-      inside = { ...built, labels, onSelect, onMove, hidden, room: null, cam: camera.position.clone(), target: controls.target.clone() };
-      resize();
-      // Start high and far, then settle over the apartment.
-      controls.target.set(0, 0, 0); camera.position.set(0, 1, 0.45).multiplyScalar(insideDist(built.width) * 1.3);
+      inside = { ...built, labels, onSelect, onMove, hidden, room: null };
+      controls.minDistance = 8;
+      paint();
       room(null, 1100);
     },
     room,
@@ -253,9 +262,9 @@ export function mount(stage, units, { onFloor, onHover }) {
       settle();
       scene.remove(inside.group);
       inside.hidden.forEach(o => { o.visible = true; });
-      camera.position.copy(inside.cam); controls.target.copy(inside.target);
       inside = null;
-      resize();
+      paint(); resize();
+      slide(0.15);
     },
     async focus(level, instant = false) {
       pauseSpin();
@@ -317,11 +326,10 @@ export function mount(stage, units, { onFloor, onHover }) {
     const { width, height } = stage.getBoundingClientRect();
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
-    if (inside) { camera.clearViewOffset(); camera.updateProjectionMatrix(); return insideLimits(); }
     // Off-centre framing leaves room for the title: to the right on wide screens, upward on narrow ones (title at the bottom).
     const wide = width > 900;
     camera.setViewOffset(width, height, wide ? -shift * width : 0, wide ? 0 : 0.14 * height, width, height);
-    controls.minDistance = viewDist() * 0.35; controls.maxDistance = viewDist() * 1.5;
+    controls.minDistance = inside ? 8 : viewDist() * 0.35; controls.maxDistance = viewDist() * 1.5;
   }
   new ResizeObserver(resize).observe(stage);
   resize();

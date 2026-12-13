@@ -280,5 +280,6 @@
  "Next photo": "Следна фотографија",
     "All details and photos": "Сите детали и фотографии",
     "View interior in 3D": "Погледни ја внатрешноста во 3D",
-    "Concept view, not the floor plan: rooms come from the listing’s photo tour; their size, shape and position are illustrative. Choose a room to see its photos.": "Концептуален приказ, не е основа на станот: собите се од фото-турата на огласот; нивната големина, форма и положба се илустративни. Изберете соба за да ги видите фотографиите."
+    "Concept view: every apartment shows the same example interior, not its own floor plan, and its place in the building is illustrative (an example floor where none is published). Choose a room to see photos from the listing.": "Концептуален приказ: сите станови ја прикажуваат истата примерна внатрешност, не нивната основа, а местото во зградата е илустративно (примерен кат кога катот не е објавен). Изберете соба за да видите фотографии од огласот.",
+    "all listing photos": "сите фотографии од огласот"
 }

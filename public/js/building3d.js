@@ -35,11 +35,16 @@ if (root) {
     return galleries.get(panel);
   }
 
-  // The rooms the 3D interior can draw: the photo tour's rooms (not "Additional photos", "Exterior"...), with their photos.
-  const roomsOf = panel => $$('[data-room-tab]', panel).filter(a => a.dataset.kind !== 'extra').map(a => ({
-    kind: a.dataset.kind, name: $('b', a).textContent,
-    photos: $$(`figure[data-room="${a.dataset.roomTab}"] img`, panel),
-  }));
+  // Concept interior: every apartment gets the same example rooms. A room shows this listing's photos of that kind, or,
+  // when the listing has none, all its photos (and the card says so).
+  const layout = JSON.parse(view.dataset.rooms);
+  const roomsOf = panel => {
+    const all = $$('figure[data-room] img', panel);
+    return !all.length ? [] : layout.map(({ kind, name }) => {
+      const own = $$(`[data-room-tab][data-kind="${kind}"]`, panel).flatMap(a => $$(`figure[data-room="${a.dataset.roomTab}"] img`, panel));
+      return { kind, name, title: own.length ? name : `${name} · ${view.dataset.all}`, photos: own.length ? own : all };
+    });
+  };
 
   function closePanels() { $$('.b3d-unit.on').forEach(p => { galleries.get(p)?.then(g => g?.stop()); p.classList.remove('on'); }); root.classList.remove('picked'); }
   function openPanel(panel, slug) {
@@ -55,8 +60,8 @@ if (root) {
   function showRoom(i) {
     shown = i; card.hidden = i == null;
     if (i == null) return;
-    $('[data-i-name]', card).textContent = rooms[i].name;
-    rail.replaceChildren(...rooms[i].photos.map(p => { const img = document.createElement('img'); img.src = p.src; img.alt = p.alt; return img; }));
+    $('[data-i-name]', card).textContent = rooms[i].title;
+    rail.replaceChildren(...rooms[i].photos.map(p => { const img = document.createElement('img'); img.loading = 'lazy'; img.src = p.src; img.alt = p.alt; return img; }));
     rail.scrollLeft = 0; count();
   }
   const at = () => Math.round(rail.scrollLeft / (rail.clientWidth || 1));
@@ -69,7 +74,7 @@ if (root) {
     card.style.top = Math.max(h + 70, Math.min(stage.clientHeight - 12, y)) + 'px';
   }
 
-  function enterInterior(panel) {
+  function enterInterior(panel, level) {
     rooms = roomsOf(panel);
     const labels = rooms.map((r, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = r.name; b.dataset.iLabel = i; return b;
@@ -79,7 +84,7 @@ if (root) {
     closePanels();
     listing(false);
     view.hidden = false; root.classList.add('inside');
-    scene.enter(rooms, { labels, onSelect: showRoom, onMove: place });
+    scene.enter(rooms, level, { labels, onSelect: showRoom, onMove: place });
     root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('[data-i-back]', view).focus({ preventScroll: true });
   }
@@ -90,23 +95,24 @@ if (root) {
   }
 
   // Picking an apartment: the camera flies to its floor, then steps into the 3D interior, all in this section.
-  // The model is loaded first if it is not running yet. Without WebGL or without grouped rooms, the details panel opens instead.
+  // The model is loaded first if it is not running yet. Without WebGL or without photos, the details panel opens instead.
   function select(slug, { fromScene = false } = {}) {
     const panel = $(`[data-unit-panel="${CSS.escape(slug)}"]`);
     if (!panel) return;
     current = slug;
     const floor = units.find(u => u.slug === slug)?.floor ?? null;
+    const cut = floor ?? 12; // where the model opens; an example level when the listing states no floor
     leaveInterior();
-    if (!fromScene) scene?.focus(floor);
+    if (!fromScene) scene?.focus(cut);
     const open = () => {
       if (current !== slug) return; // closed or changed while the camera was flying
       history.replaceState(null, '', '#u-' + slug);
-      if (scene && roomsOf(panel).length) enterInterior(panel); else openPanel(panel, slug);
+      if (scene && roomsOf(panel).length) enterInterior(panel, cut); else openPanel(panel, slug);
     };
-    const wait = () => (floor != null && !matchMedia('(prefers-reduced-motion: reduce)').matches ? setTimeout(open, 1100) : open());
+    const wait = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? open() : setTimeout(open, 1550)); // after the floor has opened
     if (!roomsOf(panel).length || !load) open();
     else if (scene) wait();
-    else load().then(() => { if (current !== slug) return; if (scene) { listing(false); scene.focus(floor); wait(); } else open(); });
+    else load().then(() => { if (current !== slug) return; if (scene) { listing(false); scene.focus(cut); wait(); } else open(); });
   }
 
   // One step back: details over the interior → the interior; a room → the whole apartment; the apartment → the building.

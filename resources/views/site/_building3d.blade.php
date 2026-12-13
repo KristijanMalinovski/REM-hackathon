@@ -6,10 +6,10 @@
   // "Bedroom 2" -> translated "Bedroom" + " 2". Room names are Airbnb's photo-tour labels.
   $room = fn (string $r) => preg_match('/^(.*?)(?: (\d+))?$/', $r, $m) ? __($m[1] === 'Photos' ? 'Photos (not grouped by room)' : $m[1]).(isset($m[2]) ? ' '.$m[2] : '') : $r;
   // Tile shape in the room map: living spaces large, wet rooms small, anything that is not a room dashed.
-  $kinds = ['living', 'dining', 'kitchen', 'bed', 'bath', 'laundry', 'balcony', 'extra'];
+  $kinds = ['living', 'dining', 'kitchen', 'bed', 'bath', 'balcony', 'extra'];
   $kind = fn (string $r) => match (true) {
       str_starts_with($r, 'Living') => 'living', str_starts_with($r, 'Dining') => 'dining', str_contains($r, 'itchen') => 'kitchen',
-      str_starts_with($r, 'Bedroom') => 'bed', str_contains($r, 'athroom') => 'bath', $r === 'Balcony' => 'balcony', str_starts_with($r, 'Laundry') => 'laundry', default => 'extra' };
+      str_starts_with($r, 'Bedroom') => 'bed', str_contains($r, 'athroom') => 'bath', $r === 'Balcony' => 'balcony', default => 'extra' };
 @endphp
 <link rel="stylesheet" href="/js/gallery.css?v={{ filemtime(public_path('js/gallery.css')) }}">
 <link rel="stylesheet" href="/css/building3d.css?v={{ filemtime(public_path('css/building3d.css')) }}">
@@ -27,7 +27,7 @@
     </div>
     <p class="b3d-status" data-b3d-status role="status"></p>
     <div class="b3d-tip" data-b3d-tip hidden></div>
-    <div class="b3d-interior" data-b3d-interior hidden>
+    <div class="b3d-interior" data-b3d-interior data-all="{{ __('all listing photos') }}" data-rooms="{{ json_encode(collect(['living' => 'Living room', 'dining' => 'Dining area', 'kitchen' => 'Full kitchen', 'bed' => 'Bedroom', 'bath' => 'Full bathroom', 'balcony' => 'Balcony'])->map(fn ($name, $kind) => ['kind' => $kind, 'name' => __($name)])->values()) }}" hidden>
       <div class="b3d-i-top">
         <button type="button" class="b3d-btn" data-i-back>← {{ __('Back to the building') }}</button>
         <b data-i-title></b>
@@ -40,7 +40,7 @@
         <button type="button" class="b3d-card-nav prev" data-i-step="-1" aria-label="{{ __('Previous photo') }}">‹</button>
         <button type="button" class="b3d-card-nav next" data-i-step="1" aria-label="{{ __('Next photo') }}">›</button>
       </div>
-      <p class="b3d-i-note">{{ __('Concept view, not the floor plan: rooms come from the listing’s photo tour; their size, shape and position are illustrative. Choose a room to see its photos.') }}</p>
+      <p class="b3d-i-note">{{ __('Concept view: every apartment shows the same example interior, not its own floor plan, and its place in the building is illustrative (an example floor where none is published). Choose a room to see photos from the listing.') }}</p>
     </div>
     <p class="b3d-note">{{ __('Simplified model, not the real building: shape, height and façade are illustrative. Floors come from each apartment’s listing; the tower and the apartment’s place on the floor are not published.') }}</p>
   </div>
