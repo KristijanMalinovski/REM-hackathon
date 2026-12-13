@@ -36,10 +36,10 @@ class UserResource extends Resource
                 Section::make()->columns(2)->schema([
                     TextInput::make('name')->required()->maxLength(255),
                     TextInput::make('email')->email()->required()->unique(ignoreRecord: true),
-                    TextInput::make('password')->password()->revealable()->minLength(8)
-                        ->required(fn (string $operation) => $operation === 'create')
-                        ->dehydrated(fn (?string $state) => filled($state)) // hashed by the model's cast
-                        ->helperText(fn (string $operation) => $operation === 'edit' ? 'Leave empty to keep the current password' : 'Share it with the investor securely'),
+                    // Set once at creation; staff can never change an existing password.
+                    TextInput::make('password')->password()->revealable()->minLength(8)->required()
+                        ->visibleOn('create') // hidden fields are never saved
+                        ->helperText('Share it with the investor securely'),
                     Toggle::make('is_visible')->label('Other investors see the real name')->default(false)->inline(false),
                 ]),
             ]);
