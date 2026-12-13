@@ -92,6 +92,25 @@ class SiteTest extends TestCase
         $this->get('/properties/sale-4')->assertNotFound();
     }
 
+    public function test_listing_pages_show_twelve_per_page(): void
+    {
+        // Nothing for sale: /buy falls back to the seeded short stays, which must page too.
+        $this->assertSame(12, substr_count($this->get('/en/buy')->assertSee('?page=2')->getContent(), 'class="card listing'));
+        $this->get('/en/buy?page=2')->assertSee('Homes REM manages');
+
+        foreach (range(1, 13) as $i) {
+            $this->forSale(['slug' => "sale-$i"]);
+        }
+        $this->assertSame(12, substr_count($this->get('/en/buy')->getContent(), 'class="card listing'));
+        $this->assertSame(1, substr_count($this->get('/en/buy?page=2')->getContent(), 'class="card listing'));
+    }
+
+    public function test_buying_guide_explains_the_steps_and_can_be_inquired_from(): void
+    {
+        $this->get('/en/buy/guide')->assertOk()->assertSeeInOrder(['Share what you need', 'Paperwork and purchase', '2%'])
+            ->assertSee('action="'.url('/en/contact').'"', false);
+    }
+
     public function test_demo_projects_never_appear_publicly(): void
     {
         $this->get('/en/projects')->assertDontSee('Diamond Residence 18');

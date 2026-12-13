@@ -99,6 +99,12 @@ class SiteController extends Controller
 
     public function page(string $slug)
     {
+        if ($slug === 'buying-guide') {
+            $percent = Service::where('slug', 'selling')->first()?->plans()->first()?->percent;
+
+            return view('site.buying-guide', ['page' => $this->pageFor($slug), 'fee' => $percent ? (float) $percent : null]);
+        }
+
         return view('site.page', ['page' => $this->pageFor($slug)]);
     }
 

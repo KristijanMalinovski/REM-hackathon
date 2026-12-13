@@ -41,20 +41,19 @@
 <div class="grid wide">
 @foreach ($properties as $p) @include('site._card') @endforeach
 </div>
-@elseif ($stays->isNotEmpty())
+@elseif ($stays?->isNotEmpty())
   <p>{{ $listingType === 'sale' ? __('Nothing is listed for sale right now. The apartments below are not for sale: they are homes REM manages as short stays.') : __('Nothing is listed for long-term rent right now. These REM apartments are rented as short stays, booked on Airbnb.') }}</p>
   <h2>{{ $listingType === 'sale' ? __('Homes REM manages') : __('REM short stays') }}</h2>
-  @include('site._areamap', ['items' => $stays])
+  @include('site._areamap', ['items' => $stays->items()])
   <div class="grid wide">@foreach ($stays as $p) @include('site._card') @endforeach</div>
-  <h2>{{ __('Tell us what you are looking for') }}</h2>
-  @include('site._inquiry', ['interest' => $listingType === 'sale' ? 'buy' : 'rent'])
+  {{ $stays->links('site._pagination') }}
+  @include('site._seek')
 @else
   <p>{{ __('No properties match.') }}</p>
   {{-- Empty /buy must still convert: ask what they are looking for. --}}
   @if ($listingType !== 'short_term')
-  <h2>{{ __('Tell us what you are looking for') }}</h2>
-  @include('site._inquiry', ['interest' => $listingType === 'sale' ? 'buy' : 'rent'])
+  @include('site._seek')
   @endif
 @endif
-{{ $properties->links() }}
+{{ $properties->links('site._pagination') }}
 @endsection

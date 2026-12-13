@@ -3,6 +3,13 @@
 namespace Tests\Feature;
 
 use App\Filament\Resources\Properties\Pages\CreateProperty;
+use App\Filament\Resources\Users\Pages\CreateUser;
+use App\Filament\Resources\Users\Pages\EditUser;
+use App\Filament\Widgets\BusinessStats;
+use App\Filament\Widgets\InquiriesChart;
+use App\Filament\Widgets\LatestInquiries;
+use App\Filament\Widgets\PropertiesChart;
+use App\Filament\Widgets\RecentActivity;
 use App\Models\AuditLog;
 use App\Models\Inquiry;
 use App\Models\Property;
@@ -45,7 +52,7 @@ class AdminTest extends TestCase
         $this->get('/')->assertSee(url('admin'));
         $this->get('/admin')->assertSee('View website');
 
-        Livewire::test(\App\Filament\Resources\Users\Pages\CreateUser::class)
+        Livewire::test(CreateUser::class)
             ->fillForm(['name' => 'New Investor', 'email' => 'new@example.test', 'password' => 'test-password-1'])
             ->call('create')->assertHasNoFormErrors();
         auth()->logout();
@@ -60,7 +67,7 @@ class AdminTest extends TestCase
         $hash = $user->password;
         $email = $user->email;
 
-        Livewire::test(\App\Filament\Resources\Users\Pages\EditUser::class, ['record' => $user->getKey()])
+        Livewire::test(EditUser::class, ['record' => $user->getKey()])
             ->assertFormFieldIsHidden('password')
             ->assertFormFieldIsDisabled('email')
             ->set('data.password', 'forced-password-1') // crafted requests
@@ -68,6 +75,21 @@ class AdminTest extends TestCase
             ->call('save')->assertHasNoFormErrors();
         $this->assertSame($hash, $user->fresh()->password);
         $this->assertSame($email, $user->fresh()->email);
+    }
+
+    public function test_dashboard_widgets_show_live_figures(): void
+    {
+        $lead = fn (array $attrs) => Inquiry::create(['name' => 'Ana', 'email' => 'ana@example.test', 'interest' => 'buy', 'audience' => 'buyer', 'locale' => 'mk', 'consent_at' => now(), ...$attrs]);
+        $lead(['name' => 'Real Lead']);
+        $lead(['name' => 'Junk Lead', 'status' => 'spam']);
+        $this->actingAs(User::where('is_admin', true)->first());
+
+        Livewire::test(BusinessStats::class)->assertSee('New inquiries')->assertSee('1 received in 7 days')->assertSee('Published properties');
+        Livewire::test(LatestInquiries::class)->assertSee('Real Lead')->assertDontSee('Junk Lead');
+        Livewire::test(RecentActivity::class)->assertOk()->assertSee('Recent changes');
+        Livewire::test(InquiriesChart::class)->assertOk();
+        Livewire::test(PropertiesChart::class)->assertOk();
+        $this->assertSame([0, 1], array_values(InquiriesChart::perDay(2))); // yesterday, today; spam excluded
     }
 
     public function test_staff_create_a_property_and_it_is_audited(): void

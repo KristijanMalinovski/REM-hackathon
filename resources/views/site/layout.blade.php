@@ -25,8 +25,8 @@
 @include('site.mobile.navigation')
 @include('site._header')
 <main>
-  @if (session('ok'))<p class="ok">{{ session('ok') }}</p>@endif
-  @if ($errors->any())<p class="err">{{ $errors->first() }}</p>@endif
+  @if (session('ok'))<p class="ok" tabindex="-1" autofocus>{{ session('ok') }}</p>@endif
+  @if ($errors->any())<p class="err" tabindex="-1" autofocus>{{ $errors->first() }}</p>@endif
   @yield('content')
 </main>
 @include('site._footer')

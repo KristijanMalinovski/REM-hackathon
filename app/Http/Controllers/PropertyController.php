@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 // /buy = sale (REA), /rent = long_term, /stay = short_term (managed Airbnb units).
 class PropertyController extends Controller
 {
+    private const PER_PAGE = 12;
+
     public function buy(Request $r)
     {
         return $this->listing($r, 'sale', 'buy');
@@ -54,12 +56,12 @@ class PropertyController extends Controller
             ->when($f['sort'] ?? null, fn ($q, $s) => match ($s) {
                 'price_asc' => $q->orderBy('price'), 'price_desc' => $q->orderByDesc('price'), default => $q->latest('published_at'),
             }, fn ($q) => $q->orderBy('sort_order')->latest('published_at'))
-            ->paginate(24)->withQueryString();
+            ->orderBy('id')->paginate(self::PER_PAGE)->withQueryString();
 
         // Nothing to sell or rent long-term: show REM's real short stays instead of an empty page, labelled as what they are.
-        $stays = $listingType !== 'short_term' && $properties->total() === 0 && ! $r->query()
-            ? Property::published()->where('listing_type', 'short_term')->with('images')->orderBy('sort_order')->get()
-            : collect();
+        $stays = $listingType !== 'short_term' && $properties->total() === 0 && ! $r->except('page')
+            ? Property::published()->where('listing_type', 'short_term')->with('images')->orderBy('sort_order')->orderBy('id')->paginate(self::PER_PAGE)
+            : null;
 
         return view('site.listings', [
             'stays' => $stays,

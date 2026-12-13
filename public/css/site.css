@@ -130,3 +130,27 @@ iframe.area-map {margin-top:48px} /* no heading above it */
 body:has(.viewer[open]) {overflow:hidden}
 div.area-map {position:relative;z-index:0;height:440px;overflow:hidden}
 .area-list {display:grid;gap:6px}
+.pager {display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:32px 0}
+.pager :is(a,span) {min-width:44px;height:44px;padding:0 14px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);text-decoration:none}
+.pager a:hover {border-color:var(--gold)}
+.pager [aria-current] {background:var(--gold);border-color:var(--gold);color:#0c1828;font-weight:600}
+.pager [aria-disabled] {opacity:.4}
+/* "Tell us what you are looking for": its own navy block so it does not read as more listings. */
+.seek {margin:56px 0;padding:clamp(20px,4vw,48px);background:#0c1828;border:1px solid var(--line);border-top:3px solid #d4b979;border-radius:14px}
+.site .seek h2 {margin:0 0 24px;color:#fffbf2}
+.site .seek .card {margin:0}
+@media(max-width:700px){.seek {border-radius:10px}}
+/* Buying guide: numbered steps and the fee. The result message of a sent form stays clear of the sticky header. */
+.site main > :is(.ok,.err) {scroll-margin-top:120px}
+.guide-cta {display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 40px}
+.site .guide-cta .btn {width:auto}
+.site .guide-cta .btn.gold {color:#0c1828}
+.guide {list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px;counter-reset:step}
+.guide li {flex:1 1 280px;margin:0;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;counter-increment:step}
+.guide li::before {content:counter(step,decimal-leading-zero);font:600 13px Inter,sans-serif;letter-spacing:.12em;color:var(--accent,var(--gold))}
+.site .guide h2 {margin:10px 0 6px;font-size:26px}
+.guide p {margin:0;color:var(--mute)}
+.guide-fee {display:flex;align-items:center;gap:24px;margin-top:14px;padding:24px;border:1px solid #d4b979;border-radius:14px}
+.guide-fee b {font:600 48px/1 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+.guide-fee p {margin:0}
+@media(max-width:700px){.guide li,.guide-fee {border-radius:10px}}
