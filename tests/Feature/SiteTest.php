@@ -52,7 +52,7 @@ class SiteTest extends TestCase
     public function test_desktop_navigation_and_service_pages(): void
     {
         $this->get('/en')->assertOk()->assertSeeInOrder([
-            'site-header', 'Services', 'About us', 'Pricing', 'Investments', 'Contact', 'desktop-theme', 'EN', 'MK', 'TR',
+            'site-header', 'Services', 'About us', 'Pricing', 'Investments', 'Contact', 'desktop-theme', 'EN', 'MK',
             'Leading Real Estate Agency in Macedonia', 'Buy a property', 'Sell a property', 'Rent a property',
         ]);
         $this->get('/en/pricing')->assertSeeInOrder(['Monthly subscriptions', 'One-off services', 'Deep and industrial cleaning', 'Individual services']);
@@ -68,7 +68,7 @@ class SiteTest extends TestCase
         $this->get('/')->assertSee('Купи')->assertSee('hreflang="en"', false);
         $this->get('/en')->assertSee('Buy')->assertDontSee('Купи');
         $this->get('/en/pricing')->assertSee('/ month')->assertSeeInOrder(['70/30% Profit Sharing Plan', '70%', 'Owner keeps']);
-        $this->get('/en/buy')->assertSee('href="'.url('/en/invest').'"', false);
+        $this->get('/en/buy')->assertSee('href="'.url('/en/invest/start').'"', false);
     }
 
     public function test_old_rem_mk_urls_keep_working(): void

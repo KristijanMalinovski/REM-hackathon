@@ -75,3 +75,7 @@ fieldset{border:1px solid var(--line);margin:16px 0}legend{color:var(--gold);fon
 button{width:100%;padding:14px;border:1px solid var(--gold);border-radius:0;background:var(--gold);color:var(--bg);font:500 15px Inter,sans-serif;cursor:pointer}
 button:hover{background:#e2cb93}button:disabled{opacity:.4}
 .up,.ok{color:var(--green)}.err{color:var(--red)}.demo{font-size:13px}
+
+/* Footer stays at the bottom edge on short pages: sticky pushes it down as far as the full-height body allows. */
+body.site{min-height:100vh;min-height:100dvh;box-sizing:border-box}
+.site .site-footer,.site .mobile-footer{position:sticky;top:100vh}

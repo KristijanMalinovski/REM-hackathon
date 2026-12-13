@@ -191,10 +191,13 @@ Protection: CSRF; a limit of 5 posts per minute per IP; a hidden "website" field
 `category_id`, `name`, `location`, `image_url`, `invested`, `target_value` (whole €), `return_pct` (target while active, actual once completed), `progress` (0–100), `status` (`active` or `completed`). Seven demo projects are seeded; **all their figures are made up.**
 
 ### `investment_plans`: one plan per investor
-`user_id` (unique, so one plan each), `capital` (whole €), `status` (`submitted` today; later `approved` and `funded`). This is an *intention*: "No funds are transferred."
+`user_id` (unique, so one plan each), `capital` (whole €, set by staff only), `agreement_signed_at`, `status` (`draft`, `submitted`, `changes_requested`, `confirmed`), `submitted_at`, `confirmed_at`, `review_note` and `review_note_at` (shown to the investor). This is an *intention*: "No funds are transferred."
 
 ### `allocations`: how the plan splits across categories
-`investment_plan_id`, `category_id`, `percent` (0–100). The rule that a plan's percents add up to exactly 100 is enforced in `PortalController::save()` inside a transaction. A unique index on (plan, category) means a category can't appear twice in one plan. The plan's expected return is the percent-weighted average of the categories' historical returns (`InvestmentPlan::weightedReturn()`).
+`investment_plan_id`, `category_id`, `percent` (0–100). A draft may have any total; submitting requires exactly 100, enforced in `InvestmentController` inside a transaction. A unique index on (plan, category) means a category can't appear twice in one plan. The plan's expected return is the percent-weighted average of the categories' historical returns (`InvestmentPlan::weightedReturn()`).
+
+### `allocation_projects` and `invitations`
+`allocation_projects`: `allocation_id`, `project_id`, `percent` (of total capital), unique per pair. `invitations`: `name`, `email`, `token_hash`, `capital`, `agreement_signed_at`, `locale`, `expires_at`, `accepted_at`, `invited_by`. `users.privacy_accepted_at` records the terms tick.
 
 ---
 

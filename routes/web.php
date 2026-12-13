@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\InvestmentController as I;
+use App\Http\Controllers\InvitationController as V;
 use App\Http\Controllers\PortalController as P;
 use App\Http\Controllers\PropertyController as L;
 use App\Http\Controllers\SiteController as S;
@@ -24,6 +26,8 @@ $site = function () {
 
     // Investors (REM Invest): public pitch and case studies; the private portal is /portal.
     Route::get('/invest', [S::class, 'invest']);
+    // Where the "Investments" menu item lands: two cards, log in or get an account (contact page).
+    Route::view('/invest/start', 'site.invest-start');
     Route::get('/projects', [S::class, 'projects']);
     Route::get('/projects/{project:slug}', [S::class, 'project']);
 
@@ -50,14 +54,19 @@ Route::middleware([SetLocale::class, TrackAttribution::class])->group(function (
 
     // Investor portal (private, invite-only: REM staff create accounts after a call).
     Route::prefix('portal')->group(function () {
-        Route::view('/login', 'login')->middleware('guest')->name('login');
+        // Shown even to someone already signed in, so they can switch accounts; `bare` hides their portal sidebar.
+        Route::view('/login', 'login', ['bare' => true])->name('login');
         Route::post('/login', [P::class, 'login'])->middleware('throttle:5,1');
+
+        Route::get('/invitations/{token}', [V::class, 'show'])->middleware('throttle:20,1');
+        Route::post('/invitations/{token}', [V::class, 'accept'])->middleware('throttle:10,1');
 
         Route::middleware('auth')->group(function () {
             Route::post('/logout', [P::class, 'logout']);
             Route::get('/', [P::class, 'dashboard']);
-            Route::get('/investments', [P::class, 'investments']);
-            Route::post('/investments', [P::class, 'save']);
+            Route::get('/investments', [I::class, 'show']);
+            Route::post('/investments', [I::class, 'save']);
+            Route::post('/investments/reopen', [I::class, 'reopen']);
             Route::get('/projects', [P::class, 'projects']);
             Route::get('/projects/{project}', [P::class, 'project']);
             Route::get('/analytics', [P::class, 'analytics']);

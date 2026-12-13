@@ -2,14 +2,17 @@
 
 namespace App\Filament\Resources\InvestmentPlans;
 
+use App\Filament\Resources\InvestmentPlans\Pages\CreateInvestmentPlan;
 use App\Filament\Resources\InvestmentPlans\Pages\EditInvestmentPlan;
 use App\Filament\Resources\InvestmentPlans\Pages\ListInvestmentPlans;
 use App\Filament\Tr;
 use App\Models\InvestmentPlan;
 use BackedEnum;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
@@ -17,10 +20,11 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 
-// Investors submit plans in /portal; staff review them here (SEI brief, step 4). Plans are an intention: no money moves.
+// Staff record the agreement here and review submitted plans (request changes or confirm). Plans are an intention: no money moves.
 class InvestmentPlanResource extends Resource
 {
     protected static ?string $model = InvestmentPlan::class;
@@ -34,26 +38,36 @@ class InvestmentPlanResource extends Resource
         return $schema
             ->columns(1)
             ->components([
-                Section::make('Plan')->columns(3)->schema([
-                    TextEntry::make('user.name')->label('Investor'),
-                    TextEntry::make('user.email')->label('Email'),
-                    TextEntry::make('capital')->numeric()->suffix(' €'),
-                    TextEntry::make('weighted_return')->label('Expected return')
+                Section::make('Agreement')->columns(3)->schema([
+                    Select::make('user_id')->label('Investor')->visibleOn('create')->required()->searchable()->preload()
+                        ->relationship('user', 'name', fn ($query) => $query->where('is_admin', false)->whereDoesntHave('plan')),
+                    TextEntry::make('user.name')->label('Investor')->hiddenOn('create'),
+                    TextEntry::make('user.email')->label('Email')->hiddenOn('create'),
+                    TextInput::make('capital')->label('Committed capital')->integer()->minValue(1)->maxValue(1000000000)->suffix('€')->required()
+                        ->disabled(fn (?InvestmentPlan $record) => $record?->status === InvestmentPlan::CONFIRMED),
+                    DatePicker::make('agreement_signed_at')->label('Agreement signed')->required()->maxDate(now())
+                        ->disabled(fn (?InvestmentPlan $record) => $record?->status === InvestmentPlan::CONFIRMED),
+                ]),
+                Section::make('Plan')->columns(3)->hiddenOn('create')->schema([
+                    TextEntry::make('status')->badge()->formatStateUsing(fn (string $state) => Tr::options([$state])[$state]),
+                    TextEntry::make('weighted_return')->label('Weighted historical return')
                         ->state(fn (InvestmentPlan $r) => $r->weightedReturn().'%'),
-                    TextEntry::make('created_at')->label('Submitted')->dateTime(),
-                    TextEntry::make('updated_at')->label('Last changed')->dateTime(),
-                    RepeatableEntry::make('allocations')->columns(3)->columnSpanFull()->schema([
+                    TextEntry::make('submitted_at')->label('Submitted')->dateTime()->placeholder('-'),
+                    TextEntry::make('confirmed_at')->label('Confirmed')->dateTime()->placeholder('-'),
+                    TextEntry::make('review_note')->label('Note shown to the investor')->placeholder('-')->columnSpan(2),
+                    RepeatableEntry::make('allocations')->columns(4)->columnSpanFull()->schema([
                         TextEntry::make('category.name')->label('Category')
                             ->state(fn ($record) => $record->category->t('name', 'en')),
                         TextEntry::make('percent')->suffix('%'),
                         TextEntry::make('category.historical_return')->label('Historical return')->suffix('%'),
+                        TextEntry::make('split')->label('Projects')->listWithLineBreaks()->placeholder('REM to propose')
+                            ->state(fn ($record) => $record->projects->map(fn ($p) => "{$p->project->name}: {$p->percent}%")->all()),
                     ]),
                 ]),
-                Section::make('Review')->columns(2)->schema([
-                    Select::make('status')->options(Tr::options(['submitted', 'approved', 'funded']))->required(),
+                Section::make('Internal')->hiddenOn('create')->schema([
                     TextEntry::make('reviewer.name')->label('Last reviewed')
                         ->state(fn (InvestmentPlan $r) => $r->reviewer ? "{$r->reviewer->name}, {$r->reviewed_at}" : 'Not reviewed yet'),
-                    Textarea::make('staff_note')->helperText('Internal: never shown to the investor')->rows(4)->columnSpanFull(),
+                    Textarea::make('staff_note')->helperText('Internal: never shown to the investor')->rows(4),
                 ]),
             ]);
     }
@@ -68,12 +82,13 @@ class InvestmentPlanResource extends Resource
                 TextColumn::make('capital')->numeric()->suffix(' €')->sortable(),
                 TextColumn::make('weighted_return')->label('Expected return')
                     ->state(fn (InvestmentPlan $r) => $r->weightedReturn().'%'),
-                TextColumn::make('status')->badge(),
+                TextColumn::make('status')->badge()->formatStateUsing(fn (string $state) => Tr::options([$state])[$state]),
                 TextColumn::make('updated_at')->label('Last changed')->dateTime()->sortable(),
                 TextColumn::make('reviewer.name')->label('Reviewed by')->placeholder('Not reviewed'),
                 TextColumn::make('reviewed_at')->dateTime()->sortable()->toggleable(),
             ])
             ->filters([
+                SelectFilter::make('status')->options(Tr::options(['draft', 'submitted', 'changes_requested', 'confirmed'])),
                 TernaryFilter::make('reviewed_at')->label('Reviewed')->nullable(),
             ])
             ->recordActions([
@@ -85,6 +100,7 @@ class InvestmentPlanResource extends Resource
     {
         return [
             'index' => ListInvestmentPlans::route('/'),
+            'create' => CreateInvestmentPlan::route('/create'),
             'edit' => EditInvestmentPlan::route('/{record}/edit'),
         ];
     }

@@ -11,9 +11,20 @@
     </div>
     <div class="drawer-content">
       <h2 id="menu-title">{{ $nav['menu'] }}</h2>
+      @if (!empty($portal))
+        @auth
+          <span class="eyebrow">{{ __('invest.portal') }}</span>
+          <nav>
+            @foreach (['investments' => 'portal/investments', 'home' => 'portal', 'projects' => 'portal/projects', 'analytics' => 'portal/analytics', 'profile' => 'portal/profile'] as $key => $path)
+              <a href="{{ url($path) }}" @if (request()->is($path) || ($key !== 'home' && request()->is($path.'/*'))) aria-current="page" @endif>{{ __('invest.nav.'.$key) }}</a>
+            @endforeach
+          </nav>
+        @endauth
+        <span class="eyebrow">{{ __('invest.website') }}</span>
+      @endif
       <nav>
-        @foreach (['home','services','about','pricing','invest','contact'] as $item)
-          @php($href = lurl($item === 'home' ? '/' : $item))
+        @foreach (empty($portal) ? ['home','services','about','pricing','invest','contact'] : ['home','services','about','pricing','contact'] as $item)
+          @php($href = lurl(['home' => '/', 'invest' => 'invest/start'][$item] ?? $item))
           <a href="{{ $href }}" @if(url()->current() === $href) aria-current="page" @endif>{{ $nav[$item] }}</a>
         @endforeach
       </nav>
@@ -21,8 +32,8 @@
       <button type="button" id="theme-toggle" data-light="{{ $nav['light'] }}" data-dark="{{ $nav['dark'] }}">{{ $nav['dark'] }}</button>
       <strong>{{ $nav['language'] }}</strong>
       <div class="locale-links">
-        @foreach (['en','mk','tr'] as $locale)
-          <a href="{{ lurl_switch($locale) }}" hreflang="{{ $locale }}" @if(app()->getLocale() === $locale) aria-current="true" @endif>{{ strtoupper($locale) }}</a>
+        @foreach (['en','mk'] as $locale)
+          <a href="{{ !empty($portal) ? url('/lang/'.$locale) : lurl_switch($locale) }}" hreflang="{{ $locale }}" @if(app()->getLocale() === $locale) aria-current="true" @endif>{{ strtoupper($locale) }}</a>
         @endforeach
       </div>
     </div>

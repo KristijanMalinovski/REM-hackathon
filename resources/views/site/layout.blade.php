@@ -23,37 +23,11 @@
   };
 @endphp
 @include('site.mobile.navigation')
-<header class="site-header">
-  @include('site.mobile.brand', ['desktop' => true])
-  <nav aria-label="{{ __('Main') }}">
-    @foreach (['services', 'about', 'pricing', 'invest', 'contact'] as $item)
-      <a href="{{ lurl($item) }}" @if ($active === $item) aria-current="page" @endif>{{ $nav[$item] }}</a>
-    @endforeach
-  </nav>
-  <div class="preferences">
-    <button type="button" id="desktop-theme" role="switch" aria-checked="false" aria-label="{{ $nav['dark'] }}"></button>
-    @foreach (['en', 'mk', 'tr'] as $locale)
-      <a href="{{ lurl_switch($locale) }}" hreflang="{{ $locale }}" @if (app()->getLocale() === $locale) aria-current="true" @endif>{{ strtoupper($locale) }}</a>
-    @endforeach
-  </div>
-</header>
+@include('site._header')
 <main>
   @if (session('ok'))<p class="ok">{{ session('ok') }}</p>@endif
   @if ($errors->any())<p class="err">{{ $errors->first() }}</p>@endif
   @yield('content')
 </main>
-<footer class="mobile-only mobile-footer">
-  @include('site.mobile.brand', ['line' => 4])
-  <div>{{ $nav['location'] }} <a href="mailto:{{ $settings['email'] ?? '' }}">{{ $settings['email'] ?? '' }}</a></div>
-</footer>
-<footer class="site-footer">
-  @include('site.mobile.brand', ['desktop' => true])
-  <nav>
-    @foreach (['home', 'services', 'about', 'pricing', 'contact'] as $item)
-      <a href="{{ lurl($item === 'home' ? '/' : $item) }}">{{ $nav[$item] }}</a>
-    @endforeach
-  </nav>
-  <span>{{ $nav['location'] }}</span>
-  <a href="mailto:{{ $settings['email'] ?? '' }}">{{ $settings['email'] ?? '' }}</a>
-</footer>
+@include('site._footer')
 </body></html>

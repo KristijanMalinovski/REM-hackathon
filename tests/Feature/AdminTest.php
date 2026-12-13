@@ -1,7 +1,12 @@
 <?php
+
 namespace Tests\Feature;
+
 use App\Filament\Resources\Properties\Pages\CreateProperty;
-use App\Models\{AuditLog, Inquiry, Property, User};
+use App\Models\AuditLog;
+use App\Models\Inquiry;
+use App\Models\Property;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -9,6 +14,7 @@ use Tests\TestCase;
 class AdminTest extends TestCase
 {
     use RefreshDatabase;
+
     protected $seed = true;
 
     public function test_only_staff_can_enter_the_admin_panel(): void
@@ -26,8 +32,8 @@ class AdminTest extends TestCase
         $this->get("/admin/investment-plans/{$plan->id}/edit")->assertOk()->assertSee('Called on Monday'); // hidden column still editable
         $this->get("/admin/inquiries/{$lead->id}/edit")->assertOk()->assertSee('250k+');
         foreach (['', '/inquiries', '/properties', '/properties/create', '/properties/'.Property::first()->slug.'/edit', '/projects', '/projects/create', '/projects/1/edit',
-                  '/investment-plans', '/services', '/services/create', '/services/1/edit', '/posts', '/posts/create', '/pages', '/pages/create', '/pages/home/edit', '/faqs',
-                  '/team-members', '/settings', '/categories', '/users', '/users/create', '/audit-logs'] as $url) {
+            '/investment-plans', '/investment-plans/create', '/invitations', '/invitations/create', '/services', '/services/create', '/services/1/edit', '/posts', '/posts/create', '/pages', '/pages/create', '/pages/home/edit', '/faqs',
+            '/team-members', '/settings', '/categories', '/users', '/users/create', '/audit-logs'] as $url) {
             $this->get('/admin'.$url)->assertOk();
         }
     }

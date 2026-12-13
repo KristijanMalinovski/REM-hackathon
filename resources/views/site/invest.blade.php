@@ -23,6 +23,6 @@
 @endif
 
 <h2>{{ __('Talk to REM Invest') }}</h2>
-<p>{{ __('Investor accounts are opened by REM after a first conversation.') }} <a href="/portal">{{ __('Already an investor? Sign in') }}</a></p>
+<p>{{ __('Investor accounts are opened by REM after a first conversation.') }} <a href="{{ url('/portal/investments?lang='.app()->getLocale()) }}">{{ __('Already an investor? Sign in') }}</a></p>
 @include('site._inquiry', ['interest' => 'invest'])
 @endsection
