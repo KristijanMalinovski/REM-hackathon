@@ -5,6 +5,7 @@
     @foreach (['services', 'about', 'pricing', 'invest', 'contact'] as $item)
       <a href="{{ lurl($item === 'invest' ? 'invest/start' : $item) }}" @if ($active === $item) aria-current="page" @endif>{{ $nav[$item] }}</a>
     @endforeach
+    @if (auth()->user()?->is_admin)<a href="{{ url('admin') }}">Admin</a>@endif
   </nav>
   <div class="preferences">
     <button type="button" id="desktop-theme" role="switch" aria-checked="false" aria-label="{{ $nav['dark'] }}"></button>

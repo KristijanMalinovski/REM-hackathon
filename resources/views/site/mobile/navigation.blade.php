@@ -27,6 +27,7 @@
           @php($href = lurl(['home' => '/', 'invest' => 'invest/start'][$item] ?? $item))
           <a href="{{ $href }}" @if(url()->current() === $href) aria-current="page" @endif>{{ $nav[$item] }}</a>
         @endforeach
+        @if (auth()->user()?->is_admin)<a href="{{ url('admin') }}">Admin</a>@endif
       </nav>
       <span class="eyebrow">{{ $nav['preferences'] }}</span>
       <button type="button" id="theme-toggle" data-light="{{ $nav['light'] }}" data-dark="{{ $nav['dark'] }}">{{ $nav['dark'] }}</button>

@@ -38,6 +38,34 @@ class AdminTest extends TestCase
         }
     }
 
+    public function test_admin_and_website_link_to_each_other_and_staff_can_create_an_investor(): void
+    {
+        $this->get('/')->assertDontSee(url('admin'));
+        $this->actingAs(User::where('is_admin', true)->first());
+        $this->get('/')->assertSee(url('admin'));
+        $this->get('/admin')->assertSee('View website');
+
+        Livewire::test(\App\Filament\Resources\Users\Pages\CreateUser::class)
+            ->fillForm(['name' => 'New Investor', 'email' => 'new@example.test', 'password' => 'test-password-1'])
+            ->call('create')->assertHasNoFormErrors();
+        auth()->logout();
+        $this->post('/portal/login', ['email' => 'new@example.test', 'password' => 'test-password-1'])->assertRedirect('/portal');
+        $this->assertFalse(User::where('email', 'new@example.test')->first()->is_admin);
+    }
+
+    public function test_staff_cannot_change_an_existing_password(): void
+    {
+        $this->actingAs(User::where('is_admin', true)->first());
+        $user = User::where('is_admin', false)->first();
+        $hash = $user->password;
+
+        Livewire::test(\App\Filament\Resources\Users\Pages\EditUser::class, ['record' => $user->getKey()])
+            ->assertFormFieldIsHidden('password')
+            ->set('data.password', 'forced-password-1') // a crafted request
+            ->call('save')->assertHasNoFormErrors();
+        $this->assertSame($hash, $user->fresh()->password);
+    }
+
     public function test_staff_create_a_property_and_it_is_audited(): void
     {
         $this->actingAs(User::where('is_admin', true)->first());
