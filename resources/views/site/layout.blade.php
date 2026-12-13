@@ -25,7 +25,6 @@
 @include('site.mobile.navigation')
 <header class="site-header">
   @include('site.mobile.brand', ['desktop' => true])
-  @if ($active === 'about')<img class="ornament" src="/img/desktop/ellipse.svg" alt="">@endif
   <nav aria-label="{{ __('Main') }}">
     @foreach (['services', 'about', 'pricing', 'invest', 'contact'] as $item)
       <a href="{{ lurl($item) }}" @if ($active === $item) aria-current="page" @endif>{{ $nav[$item] }}</a>

@@ -44,7 +44,6 @@
   }
   .wordmark img {width:auto;transform:rotate(90deg);margin:0 -15px}
   .wordmark span {letter-spacing:-.25px;font:11px/1.45 'Lexend Exa',sans-serif}
-  .ornament {width:auto;min-width:0;object-fit:contain;flex:0 1 auto}
   .site-header nav,.site-footer nav,.preferences {display:flex;gap:22px;align-items:center}
   .site-header nav a {padding:10px 3px;white-space:nowrap}
   .site-header nav a[aria-current],.site-header nav a:hover,.site-footer a:hover {color:var(--gold)}
@@ -144,7 +143,6 @@
   .site-header nav {font-size:13px}
   .site-header {flex-wrap:wrap}
   .site-header nav {order:1;width:100%;justify-content:center;gap:clamp(10px,4vw,36px)}
-  .site-header .ornament {display:none}
   .site-header .wordmark {width:auto}
   .service-pair .strip h2,.mobile-design h1 {font-size:50px}
   .services-page .paper {padding:14px}
