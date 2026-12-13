@@ -7,24 +7,20 @@
   @if ($p->listing_type !== 'short_term') · {{ __('status.'.$p->status) }}@endif</p>
 @include('site._price')
 
-@foreach ($p->images->groupBy('kind') as $kind => $imgs)
-  @if ($kind !== 'photo')<h2>{{ __('image.'.$kind) }}</h2>@endif
-  <div class="photos">@foreach ($imgs as $img)<img src="{{ $img->url }}" alt="{{ $img->t('alt') }}" loading="lazy">@endforeach</div>
-@endforeach
-
-
-<dl>
-  @if ($p->area_m2)<dt>{{ __('Area') }}</dt><dd>{{ $p->area_m2 }} m²</dd>@endif
-  @if ($p->bedrooms)<dt>{{ __('Bedrooms') }}</dt><dd>{{ $p->bedrooms }}</dd>@endif
-  @if ($p->bathrooms)<dt>{{ __('Bathrooms') }}</dt><dd>{{ $p->bathrooms }}</dd>@endif
-  @if ($p->guests)<dt>{{ __('Guests') }}</dt><dd>{{ $p->guests }}</dd>@endif
-  @if ($p->floor !== null)<dt>{{ __('Floor') }}</dt><dd>{{ $p->floor }}@if ($p->floors_total) / {{ $p->floors_total }}@endif</dd>@endif
-  @if ($p->construction_status)<dt>{{ __('Construction') }}</dt><dd>{{ __('construction.'.$p->construction_status) }}@if ($p->completion_date) · {{ __('ready') }} {{ $p->completion_date->format('m.Y') }}@endif</dd>@endif
-  @if ($p->heating)<dt>{{ __('Heating') }}</dt><dd>{{ __('heating.'.$p->heating) }}</dd>@endif
+<dl class="facts">
+  @if ($p->area_m2)<div><dt>{{ __('Area') }}</dt><dd>{{ $p->area_m2 }} m²</dd></div>@endif
+  @if ($p->bedrooms)<div><dt>{{ __('Bedrooms') }}</dt><dd>{{ $p->bedrooms }}</dd></div>@endif
+  @if ($p->bathrooms)<div><dt>{{ __('Bathrooms') }}</dt><dd>{{ $p->bathrooms }}</dd></div>@endif
+  @if ($p->guests)<div><dt>{{ __('Guests') }}</dt><dd>{{ $p->guests }}</dd></div>@endif
+  @if ($p->floor !== null)<div><dt>{{ __('Floor') }}</dt><dd>{{ $p->floor }}@if ($p->floors_total) / {{ $p->floors_total }}@endif</dd></div>@endif
+  @if ($p->construction_status)<div><dt>{{ __('Construction') }}</dt><dd>{{ __('construction.'.$p->construction_status) }}@if ($p->completion_date) · {{ __('ready') }} {{ $p->completion_date->format('m.Y') }}@endif</dd></div>@endif
+  @if ($p->heating)<div><dt>{{ __('Heating') }}</dt><dd>{{ __('heating.'.$p->heating) }}</dd></div>@endif
   @foreach (['parking' => 'Parking', 'elevator' => 'Elevator', 'furnished' => 'Furnished'] as $col => $label)
-    @if ($p->$col !== null)<dt>{{ __($label) }}</dt><dd>{{ $p->$col ? __('Yes') : __('No') }}</dd>@endif
+    @if ($p->$col !== null)<div><dt>{{ __($label) }}</dt><dd>{{ $p->$col ? __('Yes') : __('No') }}</dd></div>@endif
   @endforeach
 </dl>
+
+@include('site._gallery')
 @if ($p->t('features'))<ul>@foreach ($p->t('features') as $f)<li>{{ $f }}</li>@endforeach</ul>@endif
 @if ($p->t('description'))<p>{{ $p->t('description') }}</p>@endif
 

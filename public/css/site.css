@@ -85,8 +85,39 @@
   .site .b3d-lede {font-size:13px}
 }
 .area-map {display:block;width:100%;height:380px;border:1px solid var(--line);margin-top:24px}
-.photos {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
-.photos img {width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
-.photos img:first-child {grid-column:1/-1;aspect-ratio:2;max-height:560px}
+/* Property page: fact strip, photo mosaic and viewer. */
+.site main dl.facts {display:flex;flex-wrap:wrap;gap:1px;margin:22px 0;background:var(--line);border:1px solid var(--line)}
+.facts > div {flex:1 1 130px;padding:14px 18px;background:var(--panel)}
+.facts dt {font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.site main dl.facts dd {margin:4px 0 0;text-align:left;color:var(--ink);font:600 24px/1.2 'Cormorant Garamond',Georgia,serif}
+.gallery {position:relative;margin-top:24px}
+.mosaic {display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;aspect-ratio:2.1;border-radius:14px;overflow:hidden}
+.mosaic a {position:relative;min-height:0;overflow:hidden}
+.mosaic a[hidden] {display:none}
+.mosaic img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.mosaic a:first-child {grid-row:1/-1}
+.mosaic.n1 {grid-template:minmax(0,1fr)/1fr;aspect-ratio:16/9;max-height:560px}
+.mosaic.n2 {grid-template:minmax(0,1fr)/2fr 1fr}
+.mosaic.n3 {grid-template-columns:2fr 1fr}
+.mosaic.n4 a:nth-child(4) {grid-column:span 2}
+.gallery > .btn {position:absolute;right:14px;bottom:14px;background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:8px;cursor:pointer}
+.gallery > .btn[hidden] {display:none}
+@media(hover:hover){.mosaic a:hover img {transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.mosaic img {transition:none}}
+@media(max-width:700px){
+  .mosaic:not(.n1) {grid-template-columns:repeat(4,1fr);grid-template-rows:auto;aspect-ratio:auto;gap:4px;border-radius:10px}
+  .mosaic:not(.n1) a {grid-column:auto;aspect-ratio:1}
+  .mosaic:not(.n1) a:first-child {grid-row:auto;grid-column:1/-1;aspect-ratio:4/3}
+  .gallery > .btn {position:static;margin-top:8px;width:100%;justify-content:center}
+}
+.viewer {width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:56px 12px;border:0;background:#070e18;color:#fffbf2}
+.viewer[open] {display:flex;align-items:center;justify-content:center}
+.viewer figure {margin:0;width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;text-align:center}
+.viewer img {width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-drag:none}
+.viewer button {position:absolute;width:44px;height:44px;border:1px solid #ffffff40;border-radius:50%;background:#0c1828cc;color:#fffbf2;font:24px/1 Inter,sans-serif;cursor:pointer}
+.viewer [data-close] {top:8px;right:12px}
+.viewer [data-step] {top:calc(50% - 22px);left:12px}
+.viewer [data-step="1"] {left:auto;right:12px}
+body:has(.viewer[open]) {overflow:hidden}
 div.area-map {position:relative;z-index:0;height:440px}
 .area-list {display:grid;gap:6px}
