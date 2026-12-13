@@ -14,10 +14,10 @@
     </div>
     @if ($shots->count() > 1)<button type="button" class="btn" data-open hidden>{{ __('Show all :n photos', ['n' => $shots->count()]) }}</button>@endif
     <dialog class="viewer" aria-label="{{ __('Photos of :name', ['name' => $p->t('title')]) }}">
-      <button type="button" data-close aria-label="{{ __('Close') }}">×</button>
+      <button type="button" data-close aria-label="{{ __('Close') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
-      <button type="button" data-step="-1" aria-label="{{ __('Previous photo') }}">‹</button>
-      <button type="button" data-step="1" aria-label="{{ __('Next photo') }}">›</button>
+      <button type="button" data-step="-1" aria-label="{{ __('Previous photo') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" data-step="1" aria-label="{{ __('Next photo') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </dialog>
   </div>
 @endforeach

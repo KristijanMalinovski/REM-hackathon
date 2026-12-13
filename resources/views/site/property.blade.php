@@ -28,7 +28,6 @@
   @include('site._building3d', ['single' => true, 'units' => collect([(clone $p)->setRelation('images', $p->images->whereNotNull('room')->values())])])
 @endif
 
-<h2>{{ __('Location') }}</h2>
 @include('site._map', ['region' => $p->region, 'pin' => $p->building === 'diamond', 'lat' => $p->lat, 'lng' => $p->lng])
 
 <p>

@@ -137,8 +137,8 @@
   .customer .listing p {border-color:var(--line)}
   .customer :is(.filters,.inquiry) button {color:#132540}
   .customer .filters {grid-template-columns:1fr}
-  .customer main dl:not(.facts) {display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .customer main dl:not(.facts) dd {margin:0;text-align:right}
+  .customer main dl:not(.facts,.b3d-facts) {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .customer main dl:not(.facts,.b3d-facts) dd {margin:0;text-align:right}
   .customer main > img {max-width:100%;height:auto}
   .customer main .service-photo {height:230px}
   .customer main a.listing img {max-width:none}

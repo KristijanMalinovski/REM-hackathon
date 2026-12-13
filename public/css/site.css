@@ -11,6 +11,9 @@
 .site main > .card {background:var(--tile);padding:clamp(20px,3vw,36px)}
 .site main > .card :is(h2,h3):first-child {margin-top:0}
 .site .b3d {margin-bottom:0;scroll-margin-top:85px}
+.site #diamond.single {margin-top:48px} /* id: desktop.css zeroes .customer #diamond */
+.site #diamond.single,.site #diamond.single .b3d-stage {border-radius:14px} /* same corners as the photo mosaic */
+@media(max-width:700px){.site #diamond.single,.site #diamond.single .b3d-stage {border-radius:10px}}
 .site .b3d-intro {text-wrap:pretty}
 .site .b3d-intro h1 {text-wrap:balance}
 .site .b3d-eyebrow::before,.kicker::before {content:"";display:inline-block;vertical-align:middle;width:32px;height:1px;background:currentColor;margin-right:12px}
@@ -84,7 +87,9 @@
   .site .b3d-note {font-size:10px;line-height:1.35;bottom:10px}
   .site .b3d-lede {font-size:13px}
 }
-.area-map {display:block;width:100%;height:380px;border:1px solid var(--line);margin-top:24px}
+.area-map {display:block;width:100%;height:380px;border:1px solid var(--line);border-radius:14px;margin-top:24px}
+iframe.area-map {margin-top:48px} /* no heading above it */
+@media(max-width:700px){.area-map {border-radius:10px}}
 /* Property page: fact strip, photo mosaic and viewer. */
 .site main dl.facts {display:flex;flex-wrap:wrap;gap:1px;margin:22px 0;background:var(--line);border:1px solid var(--line)}
 .facts > div {flex:1 1 130px;padding:14px 18px;background:var(--panel)}
@@ -100,24 +105,28 @@
 .mosaic.n2 {grid-template:minmax(0,1fr)/2fr 1fr}
 .mosaic.n3 {grid-template-columns:2fr 1fr}
 .mosaic.n4 a:nth-child(4) {grid-column:span 2}
-.gallery > .btn {position:absolute;right:14px;bottom:14px;background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:8px;cursor:pointer}
-.gallery > .btn[hidden] {display:none}
+.site .gallery > .btn {position:absolute;right:14px;bottom:14px;width:auto;margin:0;background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:8px;cursor:pointer}
+.site .gallery > .btn[hidden] {display:none}
 @media(hover:hover){.mosaic a:hover img {transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.mosaic img {transition:none}}
 @media(max-width:700px){
   .mosaic:not(.n1) {grid-template-columns:repeat(4,1fr);grid-template-rows:auto;aspect-ratio:auto;gap:4px;border-radius:10px}
   .mosaic:not(.n1) a {grid-column:auto;aspect-ratio:1}
   .mosaic:not(.n1) a:first-child {grid-row:auto;grid-column:1/-1;aspect-ratio:4/3}
-  .gallery > .btn {position:static;margin-top:8px;width:100%;justify-content:center}
+  .site .gallery > .btn {position:static;margin-top:8px;width:100%;justify-content:center}
 }
 .viewer {width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:56px 12px;border:0;background:#070e18;color:#fffbf2}
 .viewer[open] {display:flex;align-items:center;justify-content:center}
 .viewer figure {margin:0;width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;text-align:center}
 .viewer img {width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-drag:none}
-.viewer button {position:absolute;width:44px;height:44px;border:1px solid #ffffff40;border-radius:50%;background:#0c1828cc;color:#fffbf2;font:24px/1 Inter,sans-serif;cursor:pointer}
-.viewer [data-close] {top:8px;right:12px}
-.viewer [data-step] {top:calc(50% - 22px);left:12px}
-.viewer [data-step="1"] {left:auto;right:12px}
+.site .viewer button {position:absolute;display:grid;place-items:center;width:52px;height:52px;margin:0;padding:0;border:1px solid #ffffff40;border-radius:50%;background:#0c1828cc;color:#fffbf2;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+@media(hover:hover){.site .viewer button:hover {background:#d4b979;border-color:#d4b979;color:#0c1828}}
+.viewer svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site .viewer [data-close] {top:12px;right:16px;width:44px;height:44px}
+.site .viewer [data-step] {top:calc(50% - 26px);left:16px}
+.site .viewer [data-step="1"] {left:auto;right:16px}
+@media(min-width:701px){.viewer {padding:68px 84px 24px}}
+@media(max-width:700px){.site .viewer [data-step] {width:44px;height:44px;top:calc(50% - 22px);left:10px}.site .viewer [data-step="1"] {left:auto;right:10px}}
 body:has(.viewer[open]) {overflow:hidden}
-div.area-map {position:relative;z-index:0;height:440px}
+div.area-map {position:relative;z-index:0;height:440px;overflow:hidden}
 .area-list {display:grid;gap:6px}

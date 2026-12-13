@@ -62,6 +62,7 @@ body:has(.b3d-unit.on){overflow:hidden}
 .b3d-unit-in{max-width:1240px;margin:auto;background:var(--bg);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr)}
 .b3d-unit-info{padding:28px}
 .b3d-unit-media{padding:0 28px 28px;min-width:0}
+.b3d-unit-info>p:has(>[hidden]:only-child){display:none}
 .b3d-back{display:inline-block;font-size:13px;color:var(--gold)!important;text-decoration:none;margin-bottom:14px}
 .b3d-unit h3{font-size:clamp(28px,3vw,38px);line-height:1.1}
 .b3d-where{color:var(--mute);font-size:13px;margin:8px 0 22px}
@@ -80,6 +81,7 @@ body:has(.b3d-unit.on){overflow:hidden}
 .b3d-rooms [data-kind=dining],.b3d-rooms [data-kind=bed],.b3d-rooms [data-kind=balcony]{grid-column:span 2}
 .b3d-rooms [data-kind=extra]{background:var(--bg);outline:1px dashed var(--line);outline-offset:-5px}
 .b3d-rooms [data-kind=extra] img{opacity:.18}
+.b3d-rooms [data-kind=extra]:last-child{grid-column:1/-1}
 .b3d-rooms a:hover img{opacity:.7;transform:scale(1.04)}
 .b3d-rooms a[aria-current]{box-shadow:inset 0 0 0 2px var(--gold)}
 .b3d-rooms a[aria-current] img{opacity:.8}
@@ -89,6 +91,7 @@ body:has(.b3d-unit.on){overflow:hidden}
 .b3d-facts div{background:var(--panel);padding:8px 10px}
 .b3d-facts dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .b3d-facts dd{margin:2px 0 0;color:var(--ink)}
+.b3d-unit-info .b3d-cta>a{flex:1 1 auto;text-align:center}
 
 /* Photo gallery (Swiper): slow crossfade with a gentle push-in, caption over a shade, counter, pause, progress line, thumbnails. */
 .b3d-gallery{position:relative;aspect-ratio:3/2;background:#070e18;overflow:hidden;--g-ease:cubic-bezier(.22,.61,.36,1)}
