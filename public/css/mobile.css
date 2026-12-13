@@ -21,7 +21,7 @@
 .mobile-design a,.mobile-only a {text-decoration:none}
 .eyebrow {font:600 11px/1.45 Inter,sans-serif;text-transform:uppercase;letter-spacing:1.35px;color:var(--accent)}
 .journey {max-width:620px;margin:auto;padding-bottom:42px}
-.intro,.paper,.strip,.channels,.mobile-hero {display:flex;flex-direction:column;gap:15px;align-items:flex-start}
+.intro,.paper,.strip,.channels {display:flex;flex-direction:column;gap:15px;align-items:flex-start}
 .intro {padding:34px 20px;gap:16px}
 .intro p {font-size:17px;margin-top:-3px}
 .intro a {font:600 14px/1.45 Inter,sans-serif;color:var(--accent)}
@@ -104,15 +104,9 @@
   .locale-links {display:flex;gap:6px;margin-top:8px}
   .locale-links a {flex:1;display:grid;place-items:center;font-size:12px}
   .drawer-content a[aria-current] {background:var(--alternate);border-color:var(--accent);color:var(--accent)}
-  .mobile-hero {
-    min-height:550px;padding:68px 20px 36px;justify-content:flex-end;
-    background:linear-gradient(#0c18281f,#0c182899 30%,#0c1828ed 68%,#0c1828fc),url(/img/mobile/SellersPropertyPhoto.png) center/cover;
-    --ink:#fffbf2;--accent:#d4b979;--muted:#d3dde9;
-  }
-  .mobile-hero p {font-size:17px}
   .strip {padding:36px 20px}
   .strip h2 {font-size:36px}
-  .strip .primary,.mobile-hero .primary {margin:3px 0 8px}
+  .strip .primary {margin:3px 0 8px}
   .strip .paper {gap:10px;padding:20px 18px}
   .fact {display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding:13px 0;width:100%}
   .fact + .fact {margin-top:-15px}
@@ -125,7 +119,6 @@
   .channels .grid .paper {padding:14px;gap:6px;font:600 14px/1.45 Inter,sans-serif}
   .customer .contact {padding:0 20px 36px}
   .customer main > h1 {font-weight:700}
-  .mobile-hero h1 {font-size:46px}
   .pricing {padding:0 20px 32px}
   .pricing .intro {padding-inline:0}
   .pricing > .paper {margin-top:14px;gap:10px;padding-block:20px}

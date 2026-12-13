@@ -192,7 +192,6 @@ if (root) {
       }
     })();
     start.addEventListener('click', load);
-    document.querySelector('[data-tour-link]')?.addEventListener('click', load);
     if (location.hash === '#diamond') load();
     const roomy = matchMedia('(min-width: 1024px) and (pointer: fine)').matches && !navigator.connection?.saveData;
     if (roomy) new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '200px' }).observe(stage);

@@ -19,8 +19,9 @@ class Building3dTest extends TestCase
         $this->assertSame(10, Property::where('building', 'diamond')->whereNotNull('floor')->count()); // only floors the listings state
 
         $this->get('/en')->assertOk()
-            ->assertSeeInOrder(['class="hero-actions"', 'href="#diamond"', 'id="diamond"', 'data-b3d-browse', 'class="mobile-design home-page"'], false)
+            ->assertSeeInOrder(['id="diamond"', 'data-b3d-browse', 'class="mobile-design home-page"'], false)
             ->assertSee('REM apartments in Diamond of Skopje')
+            ->assertDontSee('mobile-hero', false)
             ->assertSeeInOrder(['Floor 19', 'Residence Opatija', 'Floor 18', 'Floor not published'])
             ->assertSee('Floor 19, as stated in the listing')
             ->assertSee('110 m² (rem.mk) · 106 m² (Airbnb listing)') // conflicting sources are both shown, never silently picked

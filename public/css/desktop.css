@@ -1,13 +1,9 @@
 /* Full-width bands with a shared 1088px content area at the 1280px design size. */
 .site-header,.site-footer {display:none}
-.hero-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-.hero-actions .action:not(.primary) {color:#fffbf2;border-color:#d4b979;background:#0c182866}
 .customer #diamond {margin:0;scroll-margin-top:0}
 .customer #diamond img {max-width:none}
-.customer #diamond .b3d-intro h2 {font-weight:700}
+.customer #diamond .b3d-intro h1 {font-weight:700}
 @media(max-width:480px) {
-  .hero-actions {width:100%}
-  .hero-actions .action {width:100%}
 }
 .customer .intro h1 a {font:inherit;color:inherit}
 .customer .intro h1 a:hover {text-decoration:underline;text-decoration-thickness:1px}
@@ -71,15 +67,9 @@
   .site-footer > a:last-child {justify-self:end;color:#d3dde9}
   .mobile-design h1 {font-size:64px}
   .intro {gap:13px;padding:46px var(--edge)}
-  .intro :is(h1,p),.mobile-hero > * {max-width:710px}
+  .intro :is(h1,p) {max-width:710px}
   .intro p {margin:0}
   .mobile-design .action {width:fit-content}
-  .mobile-hero {
-    justify-content:center;min-height:525px;gap:18px;padding:54px var(--edge);
-    --ink:#fffbf2;--accent:#d4b979;--muted:#d3dde9;
-    background:linear-gradient(to right,#0c1828fa,#0c1828de 54%,#0c182821),url(/img/mobile/SellersPropertyPhoto.png) center/cover;
-  }
-  .mobile-hero p {margin-top:-5px;font-size:17px}
   .home-page .strip {
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
     gap:64px;min-height:310px;padding:50px var(--edge);border-top:1px solid var(--line);

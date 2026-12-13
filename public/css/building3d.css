@@ -4,7 +4,7 @@
   position:relative;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif;margin:-8px calc(50% - 50vw) 24px}
 .b3d *{box-sizing:border-box}
 .b3d [hidden]{display:none!important}
-.b3d h2,.b3d h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:var(--ink);margin:0}
+.b3d h1,.b3d h3,.b3d h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:var(--ink);margin:0}
 .b3d a{color:inherit}
 body{overflow-x:clip}
 
@@ -20,7 +20,7 @@ body{overflow-x:clip}
 .b3d-intro{position:absolute;z-index:2;left:max(24px,calc(50vw - 544px));bottom:72px;max-width:min(560px,calc(100% - 48px));pointer-events:none}
 .b3d-intro a,.b3d-intro button{pointer-events:auto}
 .b3d-eyebrow{color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
-.b3d h2{font-size:clamp(40px,6vw,76px);line-height:1.02}
+.b3d h1{font-size:clamp(40px,6vw,76px);line-height:1.02}
 .b3d-lede{color:var(--text);opacity:.86;max-width:46ch;margin:18px 0 26px}
 .b3d-status{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 14px;max-width:80%;text-align:center;background:rgba(12,24,40,.85);color:var(--ink);font-size:13px;pointer-events:none}
 .b3d-status:empty{display:none}
